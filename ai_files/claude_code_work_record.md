@@ -10,12 +10,15 @@ Model: Claude Opus 5.6, in Claude Code. The requests came from So Momma through 
 2. Change from a solo project to a team of four, add "Who did what", split the 100 reviews into 4 x 25.
 3. Add the four names and student IDs. Leave each member's part blank.
 
+4. Make four sheets of 25 reviews, one per member, with a Japanese translation and without any sign of the AI's answer.
+
 ## What the AI did
 
 - Copied the project files into this repository and dropped older drafts.
 - Reran the scripts on the real data and compared the numbers with outputs/key_numbers.json.
-- Changed the scripts: 02 no longer writes the manual-check sheet and now writes outputs/ai_labels_500.csv; the chart labels no longer overlap the error bars. Wrote 03 (new sheets without AI answers), 04 (scoring, rewritten), 06 (PDF) and 07 (zip). Changed 05 to a team report.
+- Changed the scripts: 02 no longer writes the manual-check sheet and now writes outputs/ai_labels_500.csv; the chart labels no longer overlap the error bars. Wrote 03 (sheets for the four members, without AI answers), 04 (scoring, rewritten; tested with dummy labels on a throwaway copy that was not kept in the project), 06 (PDF) and 07 (zip). Changed 05 to a team report.
 - Wrote README.md, README.ja.md, ANSWERS_NEEDED.ja.md and data/README.md. Translated the label meanings into Japanese for the manual-check sheets.
+- Translated the titles and texts of the 100 check reviews from English into Japanese (Claude Opus 5.6, written directly in the session, no separate prompt). No person has checked the translations. The sheets say so and tell members to decide by the original text. The translations are in outputs/translations_ja_100.json, which is kept out of git because it contains review text, and is added to the submission zip.
 - Found four mismatches in the draft report (listed in README.md).
 
 ## What the AI did not do

@@ -1,13 +1,17 @@
-"""Step 3: make the sheets for the human check of 100 reviews. No AI answer is shown in them.
+"""Step 3: make one sheet per team member for the human check, 25 reviews each, no overlap.
 Run: python3 scripts/03_make_manual_check.py
-Writes outputs/manual_check_100.xlsx (all 100) and outputs/manual_check_part1.xlsx ... part4.xlsx (25 each).
-Use either the single file or the four parts. Existing files are never overwritten."""
-import json, os
+Writes 分類_1_門間壯宇.xlsx ... 分類_4_今村雛乃.xlsx to ../share (or the folder in IM244_SHARE), outside git.
+The sheets never contain the AI's label, its confidence or a mark for doubted reviews. The split is the random
+sample order and each sheet is sorted by review_id, so the order says nothing about the AI's answers.
+Existing files are never overwritten."""
+import html, json, math, os, re
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
+SHARE = os.environ.get("IM244_SHARE", "../share")
+MEMBERS = ["門間壯宇", "岩瀨友香", "内田愛理", "今村雛乃"]
 MEANING_JA = {
     "value_for_money": ("値段に見合わない", "高い、量が少ない、小さいなど、値段と中身の釣り合いがいちばんの不満"),
     "item_quality_or_selection": ("中身の質・選び方", "安っぽい、役に立たない、好みや相手（人・ペット）に合わない、つまらないなど、中身そのものがいちばんの不満"),
@@ -20,58 +24,75 @@ MEANING_JA = {
     "customer_service": ("問い合わせ対応", "販売者やサポートの対応が悪い、返事がないことがいちばんの不満"),
     "other_or_unclear": ("その他・はっきりしない", "不満の理由が書かれていない、または上のどれにも当てはまらない"),
 }
-RULES_JA = [
-    "1件のレビューにつき、いちばんの不満の理由を1つだけ選びます（黄色の列のセルを押すと一覧が出ます）。",
-    "AIの答えはこのファイルに入っていません。outputs/ai_labels_500.csv と ai_files/raw_outputs/ には入っているので、終わるまで開かないでください。",
-    "AIにも選んでもらわないでください。人が確かめたと書くための作業です。",
-    "迷ったときは、AIに渡したのと同じ次の順で決めます。",
-    "(1) 届いた時点で壊れていた・枯れていた・期限切れなら、ほかの不満があっても「壊れていた・枯れていた」。",
-    "(2) それ以外で具体的な問題（届かない、請求・解約、健康、説明と違う、同じ物）が書かれていれば、「値段に見合わない」よりそちらを選ぶ。",
-    "(2b) 注文や箱が届いていなければ、問い合わせ対応が悪くても「届かない・足りない・遅い」。",
-    "(3) 「値段に見合わない」は、値段との釣り合いが主な不満のときだけ。",
-    "(4) 「その他・はっきりしない」は、理由が書かれていないときだけ。",
-    "終わったら上書き保存し、python3 scripts/04_score_manual_check.py を実行します。",
+GUIDE = [
+    "{name}さんの担当は25件です。4人の担当に重なりはありません。",
+    "「分類」シートの黄色い列で、レビュー1件につき「いちばんの不満の理由」を1つ選びます。迷ったら右の列にメモを書きます（書かなくてもかまいません）。",
+    "日本語訳はAI（Claude）が作りました。人は確認していません。迷ったら英語の原文で判断してください。",
+    "AIの分類はこのファイルに入っていません。全員が終わるまで、レポートの第5章と、リポジトリの outputs/ と ai_files/ は見ないでください。",
+    "分類をAIに聞かないでください。ほかの人とも、終わるまで答えを見せ合わないでください。",
 ]
+RULES = [
+    "ルール1：届いた時点で壊れていた、つぶれていた、枯れていた、乾ききっていた、期限切れだった物があれば、ほかの不満があっても damaged_or_dead。",
+    "ルール2：それ以外で具体的な問題（届かない・遅い、請求・解約、健康、説明と違う、同じ物）が書かれていれば、value_for_money よりそちらを選ぶ。",
+    "ルール2b：注文や箱が届いていなければ、問い合わせ対応も悪かったとしても missing_or_late。",
+    "ルール3：value_for_money は、値段や値打ちが主な不満のときだけ。",
+    "ルール4：other_or_unclear は、理由が書かれていないときだけ。",
+]
+HEADERS = ["No", "review_id", "英語の原文", "日本語訳（AI作成）", "分類（1つ選ぶ）", "迷った点のメモ"]
+WIDTHS = [5, 10, 70, 62, 44, 30]
+YELLOW, GREY = PatternFill("solid", fgColor="FFF2CC"), PatternFill("solid", fgColor="D9D9D9")
+WRAP = Alignment(wrap_text=True, vertical="top")
 
 criteria = json.load(open("ai_files/config/criteria_v3_final.json", encoding="utf-8"))["criteria"]
 assert set(criteria) == set(MEANING_JA)
+OPTIONS = [f"{key}｜{short}" for key, (short, _) in MEANING_JA.items()]
 sample = pd.read_csv("outputs/sample_500.csv", keep_default_na=False)
 check = sample[sample["in_manual_check"]].reset_index(drop=True)
-assert len(check) == 100
+ja = json.load(open("outputs/translations_ja_100.json", encoding="utf-8"))
+assert len(check) == 100 and set(ja) == set(check["review_id"].astype(str))
 
-HEADERS = ["No", "review_id", "stars", "title", "text", "HUMAN_label", "note"]
-WIDTHS = [6, 10, 7, 30, 90, 46, 30]
-yellow = PatternFill("solid", fgColor="FFF2CC")
-wrap = Alignment(wrap_text=True, vertical="top")
+def clean(s): return html.unescape(re.sub(r"<br\s*/?>", "\n", s)).strip()
+def lines(s, per_line): return sum(max(1, math.ceil(len(x) / per_line)) for x in s.split("\n"))
 
-def write(path, rows, first_no):
+def write(path, name, rows):
     if os.path.exists(path):
         print("kept (already exists):", path); return
-    wb = Workbook(); ws = wb.active; ws.title = "check"
-    ws.append(HEADERS)
-    for n, r in enumerate(rows.itertuples(), first_no):
-        ws.append([n, r.review_id, r.rating, None, None, None, None])
-        for col, value in ((4, r.title), (5, r.text)):
-            c = ws.cell(ws.max_row, col); c.value = value; c.data_type = "s"  # never read a review as a formula
-    for i, w in enumerate(WIDTHS): ws.column_dimensions["ABCDEFG"[i]].width = w
-    for row in ws.iter_rows():
-        for c in row: c.alignment = wrap
-    for c in ws[1]: c.font = Font(bold=True)
-    for row in range(1, ws.max_row + 1): ws.cell(row, 6).fill = yellow
-    ws.freeze_panes = "D2"
-    lab = wb.create_sheet("labels")
-    lab.append(["選択肢（この列が一覧に出る）", "意味", "AIに渡した英語の定義"])
-    for key, (short, meaning) in MEANING_JA.items(): lab.append([f"{key}｜{short}", meaning, criteria[key]])
-    how = wb.create_sheet("やり方")
-    for line in RULES_JA: how.append([line])
-    for sheet, widths in ((lab, [46, 70, 80]), (how, [120])):
-        for i, w in enumerate(widths): sheet.column_dimensions["ABC"[i]].width = w
-        for row in sheet.iter_rows():
-            for c in row: c.alignment = wrap
-    dv = DataValidation(type="list", formula1=f"labels!$A$2:$A${len(MEANING_JA)+1}", allow_blank=True)
-    dv.showErrorMessage = True; dv.error = "一覧から1つ選んでください"
-    ws.add_data_validation(dv); dv.add(f"F2:F{ws.max_row}")
+    wb = Workbook(); g = wb.active; g.title = "はじめに"
+    def put(values, bold=False, fill=None):
+        g.append(values)
+        for c in g[g.max_row]:
+            c.alignment = WRAP; c.font = Font(bold=bold)
+            if fill: c.fill = fill
+    put([f"100件の手作業の分類：{name}"], bold=True)
+    first = len(GUIDE) + len(RULES)
+    for t in GUIDE: put([t.format(name=name)])
+    put(["優先ルール（AIに渡した指示 v3 と同じ）"], bold=True)
+    for t in RULES: put([t])
+    for r in range(1, g.max_row + 1):
+        g.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3); g.row_dimensions[r].height = 34 if len(str(g.cell(r, 1).value)) > 60 else 18
+    put(["10種類の理由（プルダウンに出る名前）", "意味", "AIに渡した英語の定義"], bold=True, fill=GREY)
+    for o, (key, (_, meaning)) in zip(OPTIONS, MEANING_JA.items()): put([o, meaning, criteria[key]]); g.row_dimensions[g.max_row].height = 34
+    top = g.max_row - len(OPTIONS) + 1
+    for col, w in zip("ABC", (46, 62, 70)): g.column_dimensions[col].width = w
+
+    ws = wb.create_sheet("分類"); ws.append(HEADERS)
+    for n, r in enumerate(rows.sort_values("review_id").itertuples(), 1):
+        t = ja[str(r.review_id)]
+        en = f"[{clean(r.title)}]\n{clean(r.text)}"; jp = f"［{t['title_ja']}］\n{t['text_ja']}"
+        ws.append([n, r.review_id])
+        for col, v in ((3, en), (4, jp)):
+            c = ws.cell(n + 1, col); c.value = v; c.data_type = "s"  # never read a review as a formula
+        ws.row_dimensions[n + 1].height = min(409, 16 * max(lines(en, 72), lines(jp, 31)) + 6)
+        ws.cell(n + 1, 5).fill = YELLOW; ws.cell(n + 1, 6)
+    for col, w in zip("ABCDEF", WIDTHS): ws.column_dimensions[col].width = w
+    for row in ws.iter_rows(max_col=6):
+        for c in row: c.alignment = WRAP
+    for c in ws[1]: c.font = Font(bold=True); c.fill = GREY
+    ws.freeze_panes = "C2"
+    dv = DataValidation(type="list", formula1=f"'はじめに'!$A${top}:$A${g.max_row}", allow_blank=True)
+    dv.showErrorMessage = True; dv.errorTitle = "分類"; dv.error = "一覧から1つ選んでください"
+    ws.add_data_validation(dv); dv.add(f"E2:E{ws.max_row}")
     wb.save(path); print("wrote:", path, len(rows), "reviews")
 
-write("outputs/manual_check_100.xlsx", check, 1)
-for k in range(4): write(f"outputs/manual_check_part{k+1}.xlsx", check.iloc[25*k:25*(k+1)], 25*k+1)
+os.makedirs(SHARE, exist_ok=True)
+for k, name in enumerate(MEMBERS): write(os.path.join(SHARE, f"分類_{k+1}_{name}.xlsx"), name, check.iloc[25*k:25*(k+1)])

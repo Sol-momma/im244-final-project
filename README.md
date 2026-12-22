@@ -48,7 +48,7 @@ These three charts are all the images. We looked through the source material and
 ## What each member needs to do
 
 1. Answer the questions in [ANSWERS_NEEDED.ja.md](ANSWERS_NEEDED.ja.md) (in Japanese) and fill the yellow parts of the [report](report/IM244C_FinalReport.docx) in your own words.
-2. Sort 100 reviews by hand. There are four sheets of 25 (`outputs/manual_check_part1.xlsx` to `part4.xlsx`). They contain review text, so they are not in this repository; get them from So Momma.
+2. Sort 100 reviews by hand. Each member has a sheet of 25 reviews with their name in the file name (`分類_1_門間壯宇.xlsx` and so on). Get yours from So Momma and send it back when done. The sheets contain review text, so they are not in this repository. AI made the Japanese translations. Until everyone has finished, do not read Section 5 of the report, `outputs/` or `ai_files/`.
 3. Write what you did in "Who Did What".
 4. If you used AI yourself, add those chats and prompts to `ai_files/`.
 5. Be ready to explain any number or line of code in the report.
@@ -85,7 +85,7 @@ Checked on 2026-12-22:
 Mismatches in the draft report, for the team to decide on:
 
 - It said review 13684 was sent to the manual check, but that review is not in the set of 100.
-- It says 41 reviews were asked again. There were 41 questions about 40 reviews; review 2399 was asked twice.
+- It says 41 reviews were asked again. There were 41 questions about 40 reviews; one review was asked twice.
 - Of 131 reviews with billing or cancellation words, the AI labelled only 11 as billing or cancellation. The report's table leaves this out.
 - It says 236 reviews with repeated text are "listed as a limit", but the limits row does not mention them.
 
@@ -100,7 +100,7 @@ Mismatches in the draft report, for the team to decide on:
 ## How AI was used
 
 - **Grok Bot** (2026-12-13): proposed the reasons, labelled 500 reviews, drafted the code and the report. See [chat_log.md](ai_files/chat_log.md). The log assumes a solo project; it is a record of that day, so it was left as it is. It also uses the old script names: 03 is now 04, and 04 is now 05.
-- **Claude Code** (2026-12-22): organised this repository, changed the draft to a team of four, reran the analysis and wrote these pages. See [claude_code_work_record.md](ai_files/claude_code_work_record.md).
+- **Claude Code** (2026-12-22): organised this repository, changed the draft to a team of four, reran the analysis, wrote these pages and translated the 100 check reviews into Japanese. See [claude_code_work_record.md](ai_files/claude_code_work_record.md).
 
 ## Limits
 
@@ -108,6 +108,12 @@ Mismatches in the draft report, for the team to decide on:
 - Each review gets only one reason.
 - There are no sales or cancellation figures, so the share of complaints is not the share of lost money.
 - 168 of the 500 AI labels had a confidence below 0.5.
+
+## Collecting the 100 human labels
+
+1. Put the four sheets back in the `share/` folder next to this repository, without renaming them.
+2. Run `python3 scripts/04_score_manual_check.py`. It stops while any label is missing and says whose. Add `--partial` to look at unfinished work.
+3. The agreement rate goes to `outputs/human_check_summary.json`, and the list of labels that differ from the AI to `share/食い違い一覧.xlsx`.
 
 ## Data
 
@@ -119,7 +125,7 @@ Mismatches in the draft report, for the team to decide on:
 pip install -r requirements.txt
 python3 scripts/01_prepare.py
 python3 scripts/02_analyze.py
-python3 scripts/03_make_manual_check.py
+python3 scripts/03_make_manual_check.py    # needs the translation file, which is not in git
 python3 scripts/04_score_manual_check.py   # after the 100 reviews are labelled
 bash scripts/06_docx_to_pdf.sh             # Mac with Word; not tested yet
 python3 scripts/07_make_zip.py

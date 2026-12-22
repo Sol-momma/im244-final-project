@@ -1,7 +1,7 @@
 """Step 7: check everything, then build dist/IM244C_FinalReport.zip for the Portal.
 Run: python3 scripts/07_make_zip.py
 It writes no zip while anything is unfinished. Needs pdftotext and pdfinfo (brew install poppler)."""
-import os, re, subprocess, sys, zipfile
+import glob, os, re, subprocess, sys, zipfile
 from docx import Document
 
 MEMBERS = {"1121765": "門間壯宇", "1123565": "岩瀨友香", "1121762": "内田愛理", "1131663": "今村雛乃"}
@@ -42,6 +42,8 @@ if os.path.exists(PDF):
 else: problems.append(f"{PDF} not found: run scripts/06_docx_to_pdf.sh or save as PDF in Word")
 
 files = [PDF, RAW]
+share = sorted(glob.glob(os.path.join(os.environ.get("IM244_SHARE", "../share"), "*.xlsx")))
+if not os.path.exists("outputs/human_check_summary.json"): print("NOTE: no result of the human check. The report must say it was not done.")
 for top in ("data/README.md", "ai_files", "scripts", "outputs"):
     if os.path.isfile(top): files.append(top); continue
     for root, _, names in os.walk(top):
@@ -58,8 +60,9 @@ if problems:
 
 os.makedirs("dist", exist_ok=True)
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+    for f in share: z.write(f, "IM244C_FinalReport/human_check/" + os.path.basename(f))
     for f in sorted(set(files)): z.write(f, "IM244C_FinalReport/" + (os.path.basename(f) if f == PDF else f))
 mb = os.path.getsize(OUT) / 1e6
 if mb > MAX_MB:
     os.remove(OUT); sys.exit(f"STOPPED. The zip is {mb:.1f} MB, over the {MAX_MB} MB limit. It was removed.")
-print(f"Made {OUT}: {len(set(files))} files, {mb:.1f} MB (limit {MAX_MB} MB). Upload it by hand.")
+print(f"Made {OUT}: {len(set(files)) + len(share)} files, {mb:.1f} MB (limit {MAX_MB} MB). Upload it by hand.")

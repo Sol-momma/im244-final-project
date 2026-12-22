@@ -5,7 +5,8 @@ outputs/low_reviews_all.csv
 outputs/sample_500.*
 outputs/discovery_60.json
 outputs/keyword_vs_ai_disagreements.csv
-outputs/manual_check_*.xlsx
+share/
+outputs/translations_ja_100.json
 # built files
 dist/
 __pycache__/
