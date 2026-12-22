@@ -1,185 +1,1066 @@
 {
- "total_reviews": 16205,
- "rating_counts": {
-  "1": 2576,
-  "2": 1491,
-  "3": 1751,
-  "4": 1663,
-  "5": 8724
- },
- "low_reviews": 4067,
- "low_share_pct": 25.1,
- "date_min": "2017-01-24",
- "date_max": "2023-08-30",
- "low_vader_positive": 1875,
- "low_vader_positive_pct": 46.1,
- "low_mentions_cancel_pct": 22.1,
- "high_mentions_cancel_pct": 3.2,
- "by_year": {
-  "2017": {
-   "n": 730,
-   "low_pct": 16.6
+ "raw_rows": 14640,
+ "identical_rows": 36,
+ "repeated_tweet_ids": 155,
+ "repeated_ids_with_different_sentiment": 18,
+ "repeated_ids_with_different_reason": 37,
+ "tweets": 14485,
+ "first_time": "2015-02-16 23:36:05 -0800",
+ "last_time": "2015-02-24 11:53:37 -0800",
+ "same_text_other_id": 58,
+ "sentiment": {
+  "negative": {
+   "count": 9084,
+   "n": 14485,
+   "pct": 62.7,
+   "ci_low": 61.9,
+   "ci_high": 63.5
   },
-  "2018": {
-   "n": 1946,
-   "low_pct": 29.1
+  "neutral": {
+   "count": 3068,
+   "n": 14485,
+   "pct": 21.2,
+   "ci_low": 20.5,
+   "ci_high": 21.9
   },
-  "2019": {
-   "n": 3088,
-   "low_pct": 20.9
-  },
-  "2020": {
-   "n": 4244,
-   "low_pct": 24.3
-  },
-  "2021": {
-   "n": 3672,
-   "low_pct": 28.2
-  },
-  "2022": {
-   "n": 2061,
-   "low_pct": 26.4
-  },
-  "2023": {
-   "n": 464,
-   "low_pct": 26.7
+  "positive": {
+   "count": 2333,
+   "n": 14485,
+   "pct": 16.1,
+   "ci_low": 15.5,
+   "ci_high": 16.7
   }
  },
- "recheck_asked": 41,
- "recheck_relabelled": 17,
- "raw_v3_shares": {
-  "value_for_money": 34.6,
-  "item_quality_or_selection": 23.6,
-  "other_or_unclear": 15.0,
-  "misleading_description": 12.4,
-  "damaged_or_dead": 5.4,
-  "missing_or_late": 2.4,
-  "billing_or_cancellation": 2.2,
-  "health_or_safety": 1.8,
-  "repeated_items": 1.6,
-  "customer_service": 1.0
+ "negative": 9084,
+ "negative_raw": 9178,
+ "reasons_raw_counts": {
+  "Customer Service Issue": 2910,
+  "Late Flight": 1665,
+  "Can't Tell": 1190,
+  "Cancelled Flight": 847,
+  "Lost Luggage": 724,
+  "Bad Flight": 580,
+  "Flight Booking Problems": 529,
+  "Flight Attendant Complaints": 481,
+  "longlines": 178,
+  "Damaged Luggage": 74
  },
- "sample_n": 500,
- "complaint_shares": [
-  {
-   "label": "value_for_money",
-   "count": 167,
-   "pct": 33.4,
-   "ci_low": 29.4,
-   "ci_high": 37.6,
-   "est_all_low_reviews": 1358
+ "reasons": {
+  "Customer Service Issue": {
+   "count": 2883,
+   "n": 9084,
+   "pct": 31.7,
+   "ci_low": 30.8,
+   "ci_high": 32.7
   },
-  {
-   "label": "item_quality_or_selection",
-   "count": 115,
-   "pct": 23.0,
-   "ci_low": 19.5,
-   "ci_high": 26.9,
-   "est_all_low_reviews": 935
+  "Late Flight": {
+   "count": 1652,
+   "n": 9084,
+   "pct": 18.2,
+   "ci_low": 17.4,
+   "ci_high": 19.0
   },
-  {
-   "label": "other_or_unclear",
-   "count": 72,
-   "pct": 14.4,
-   "ci_low": 11.6,
-   "ci_high": 17.7,
-   "est_all_low_reviews": 586
+  "Can't Tell": {
+   "count": 1183,
+   "n": 9084,
+   "pct": 13.0,
+   "ci_low": 12.3,
+   "ci_high": 13.7
   },
-  {
-   "label": "misleading_description",
-   "count": 59,
-   "pct": 11.8,
-   "ci_low": 9.3,
-   "ci_high": 14.9,
-   "est_all_low_reviews": 480
+  "Cancelled Flight": {
+   "count": 831,
+   "n": 9084,
+   "pct": 9.1,
+   "ci_low": 8.6,
+   "ci_high": 9.8
   },
-  {
-   "label": "damaged_or_dead",
-   "count": 33,
-   "pct": 6.6,
-   "ci_low": 4.7,
-   "ci_high": 9.1,
-   "est_all_low_reviews": 268
+  "Lost Luggage": {
+   "count": 718,
+   "n": 9084,
+   "pct": 7.9,
+   "ci_low": 7.4,
+   "ci_high": 8.5
   },
-  {
-   "label": "missing_or_late",
-   "count": 23,
-   "pct": 4.6,
-   "ci_low": 3.1,
-   "ci_high": 6.8,
-   "est_all_low_reviews": 187
+  "Bad Flight": {
+   "count": 573,
+   "n": 9084,
+   "pct": 6.3,
+   "ci_low": 5.8,
+   "ci_high": 6.8
   },
-  {
-   "label": "billing_or_cancellation",
-   "count": 11,
-   "pct": 2.2,
-   "ci_low": 1.2,
-   "ci_high": 3.9,
-   "est_all_low_reviews": 89
+  "Flight Booking Problems": {
+   "count": 520,
+   "n": 9084,
+   "pct": 5.7,
+   "ci_low": 5.3,
+   "ci_high": 6.2
   },
-  {
-   "label": "health_or_safety",
-   "count": 9,
-   "pct": 1.8,
-   "ci_low": 0.9,
-   "ci_high": 3.4,
-   "est_all_low_reviews": 73
+  "Flight Attendant Complaints": {
+   "count": 474,
+   "n": 9084,
+   "pct": 5.2,
+   "ci_low": 4.8,
+   "ci_high": 5.7
   },
-  {
-   "label": "repeated_items",
-   "count": 7,
-   "pct": 1.4,
-   "ci_low": 0.7,
-   "ci_high": 2.9,
-   "est_all_low_reviews": 57
+  "longlines": {
+   "count": 176,
+   "n": 9084,
+   "pct": 1.9,
+   "ci_low": 1.7,
+   "ci_high": 2.2
   },
-  {
-   "label": "customer_service",
-   "count": 4,
+  "Damaged Luggage": {
+   "count": 74,
+   "n": 9084,
    "pct": 0.8,
-   "ci_low": 0.3,
-   "ci_high": 2.0,
-   "est_all_low_reviews": 33
+   "ci_low": 0.6,
+   "ci_high": 1.0
   }
- ],
- "conf_below_05": 168,
- "conf_median": 0.64,
- "conf_below_05_by_label": {
-  "other_or_unclear": 55,
-  "item_quality_or_selection": 31,
-  "value_for_money": 31,
-  "misleading_description": 14,
-  "damaged_or_dead": 12,
-  "missing_or_late": 10,
-  "customer_service": 4,
-  "health_or_safety": 4,
-  "repeated_items": 4,
-  "billing_or_cancellation": 3
  },
- "v1_v3_agree": 78,
- "v1_v3_n": 100,
- "v1_v3_changes": {
-  "item_quality_or_selection -> other_or_unclear": 8,
-  "damaged_or_dead -> other_or_unclear": 2,
-  "item_quality_or_selection -> misleading_description": 2,
-  "value_for_money -> other_or_unclear": 2,
-  "billing_or_cancellation -> other_or_unclear": 1,
-  "item_quality_or_selection -> customer_service": 1,
-  "item_quality_or_selection -> repeated_items": 1,
-  "item_quality_or_selection -> value_for_money": 1,
-  "misleading_description -> item_quality_or_selection": 1,
-  "misleading_description -> other_or_unclear": 1,
-  "value_for_money -> health_or_safety": 1,
-  "value_for_money -> misleading_description": 1
+ "airlines": {
+  "United": {
+   "tweets": 3822,
+   "negative": {
+    "count": 2633,
+    "n": 3822,
+    "pct": 68.9,
+    "ci_low": 67.4,
+    "ci_high": 70.3
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 681,
+     "n": 2633,
+     "pct": 25.9,
+     "ci_low": 24.2,
+     "ci_high": 27.6
+    },
+    "Late Flight": {
+     "count": 525,
+     "n": 2633,
+     "pct": 19.9,
+     "ci_low": 18.5,
+     "ci_high": 21.5
+    },
+    "Can't Tell": {
+     "count": 379,
+     "n": 2633,
+     "pct": 14.4,
+     "ci_low": 13.1,
+     "ci_high": 15.8
+    },
+    "Cancelled Flight": {
+     "count": 181,
+     "n": 2633,
+     "pct": 6.9,
+     "ci_low": 6.0,
+     "ci_high": 7.9
+    },
+    "Lost Luggage": {
+     "count": 269,
+     "n": 2633,
+     "pct": 10.2,
+     "ci_low": 9.1,
+     "ci_high": 11.4
+    },
+    "Bad Flight": {
+     "count": 216,
+     "n": 2633,
+     "pct": 8.2,
+     "ci_low": 7.2,
+     "ci_high": 9.3
+    },
+    "Flight Booking Problems": {
+     "count": 144,
+     "n": 2633,
+     "pct": 5.5,
+     "ci_low": 4.7,
+     "ci_high": 6.4
+    },
+    "Flight Attendant Complaints": {
+     "count": 168,
+     "n": 2633,
+     "pct": 6.4,
+     "ci_low": 5.5,
+     "ci_high": 7.4
+    },
+    "longlines": {
+     "count": 48,
+     "n": 2633,
+     "pct": 1.8,
+     "ci_low": 1.4,
+     "ci_high": 2.4
+    },
+    "Damaged Luggage": {
+     "count": 22,
+     "n": 2633,
+     "pct": 0.8,
+     "ci_low": 0.6,
+     "ci_high": 1.3
+    }
+   },
+   "order": [
+    "Customer Service Issue",
+    "Late Flight",
+    "Can't Tell",
+    "Lost Luggage",
+    "Bad Flight",
+    "Cancelled Flight",
+    "Flight Attendant Complaints",
+    "Flight Booking Problems",
+    "longlines",
+    "Damaged Luggage"
+   ]
+  },
+  "US Airways": {
+   "tweets": 2913,
+   "negative": {
+    "count": 2263,
+    "n": 2913,
+    "pct": 77.7,
+    "ci_low": 76.1,
+    "ci_high": 79.2
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 811,
+     "n": 2263,
+     "pct": 35.8,
+     "ci_low": 33.9,
+     "ci_high": 37.8
+    },
+    "Late Flight": {
+     "count": 453,
+     "n": 2263,
+     "pct": 20.0,
+     "ci_low": 18.4,
+     "ci_high": 21.7
+    },
+    "Can't Tell": {
+     "count": 246,
+     "n": 2263,
+     "pct": 10.9,
+     "ci_low": 9.7,
+     "ci_high": 12.2
+    },
+    "Cancelled Flight": {
+     "count": 189,
+     "n": 2263,
+     "pct": 8.4,
+     "ci_low": 7.3,
+     "ci_high": 9.6
+    },
+    "Lost Luggage": {
+     "count": 154,
+     "n": 2263,
+     "pct": 6.8,
+     "ci_low": 5.8,
+     "ci_high": 7.9
+    },
+    "Bad Flight": {
+     "count": 104,
+     "n": 2263,
+     "pct": 4.6,
+     "ci_low": 3.8,
+     "ci_high": 5.5
+    },
+    "Flight Booking Problems": {
+     "count": 122,
+     "n": 2263,
+     "pct": 5.4,
+     "ci_low": 4.5,
+     "ci_high": 6.4
+    },
+    "Flight Attendant Complaints": {
+     "count": 123,
+     "n": 2263,
+     "pct": 5.4,
+     "ci_low": 4.6,
+     "ci_high": 6.4
+    },
+    "longlines": {
+     "count": 50,
+     "n": 2263,
+     "pct": 2.2,
+     "ci_low": 1.7,
+     "ci_high": 2.9
+    },
+    "Damaged Luggage": {
+     "count": 11,
+     "n": 2263,
+     "pct": 0.5,
+     "ci_low": 0.3,
+     "ci_high": 0.9
+    }
+   },
+   "order": [
+    "Customer Service Issue",
+    "Late Flight",
+    "Can't Tell",
+    "Cancelled Flight",
+    "Lost Luggage",
+    "Flight Attendant Complaints",
+    "Flight Booking Problems",
+    "Bad Flight",
+    "longlines",
+    "Damaged Luggage"
+   ]
+  },
+  "American": {
+   "tweets": 2604,
+   "negative": {
+    "count": 1866,
+    "n": 2604,
+    "pct": 71.7,
+    "ci_low": 69.9,
+    "ci_high": 73.4
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 741,
+     "n": 1866,
+     "pct": 39.7,
+     "ci_low": 37.5,
+     "ci_high": 41.9
+    },
+    "Late Flight": {
+     "count": 236,
+     "n": 1866,
+     "pct": 12.6,
+     "ci_low": 11.2,
+     "ci_high": 14.2
+    },
+    "Can't Tell": {
+     "count": 191,
+     "n": 1866,
+     "pct": 10.2,
+     "ci_low": 8.9,
+     "ci_high": 11.7
+    },
+    "Cancelled Flight": {
+     "count": 230,
+     "n": 1866,
+     "pct": 12.3,
+     "ci_low": 10.9,
+     "ci_high": 13.9
+    },
+    "Lost Luggage": {
+     "count": 143,
+     "n": 1866,
+     "pct": 7.7,
+     "ci_low": 6.5,
+     "ci_high": 9.0
+    },
+    "Bad Flight": {
+     "count": 80,
+     "n": 1866,
+     "pct": 4.3,
+     "ci_low": 3.5,
+     "ci_high": 5.3
+    },
+    "Flight Booking Problems": {
+     "count": 121,
+     "n": 1866,
+     "pct": 6.5,
+     "ci_low": 5.5,
+     "ci_high": 7.7
+    },
+    "Flight Attendant Complaints": {
+     "count": 80,
+     "n": 1866,
+     "pct": 4.3,
+     "ci_low": 3.5,
+     "ci_high": 5.3
+    },
+    "longlines": {
+     "count": 32,
+     "n": 1866,
+     "pct": 1.7,
+     "ci_low": 1.2,
+     "ci_high": 2.4
+    },
+    "Damaged Luggage": {
+     "count": 12,
+     "n": 1866,
+     "pct": 0.6,
+     "ci_low": 0.4,
+     "ci_high": 1.1
+    }
+   },
+   "order": [
+    "Customer Service Issue",
+    "Late Flight",
+    "Cancelled Flight",
+    "Can't Tell",
+    "Lost Luggage",
+    "Flight Booking Problems",
+    "Flight Attendant Complaints",
+    "Bad Flight",
+    "longlines",
+    "Damaged Luggage"
+   ]
+  },
+  "Southwest": {
+   "tweets": 2420,
+   "negative": {
+    "count": 1186,
+    "n": 2420,
+    "pct": 49.0,
+    "ci_low": 47.0,
+    "ci_high": 51.0
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 391,
+     "n": 1186,
+     "pct": 33.0,
+     "ci_low": 30.4,
+     "ci_high": 35.7
+    },
+    "Late Flight": {
+     "count": 152,
+     "n": 1186,
+     "pct": 12.8,
+     "ci_low": 11.0,
+     "ci_high": 14.8
+    },
+    "Can't Tell": {
+     "count": 159,
+     "n": 1186,
+     "pct": 13.4,
+     "ci_low": 11.6,
+     "ci_high": 15.5
+    },
+    "Cancelled Flight": {
+     "count": 162,
+     "n": 1186,
+     "pct": 13.7,
+     "ci_low": 11.8,
+     "ci_high": 15.7
+    },
+    "Lost Luggage": {
+     "count": 90,
+     "n": 1186,
+     "pct": 7.6,
+     "ci_low": 6.2,
+     "ci_high": 9.2
+    },
+    "Bad Flight": {
+     "count": 90,
+     "n": 1186,
+     "pct": 7.6,
+     "ci_low": 6.2,
+     "ci_high": 9.2
+    },
+    "Flight Booking Problems": {
+     "count": 61,
+     "n": 1186,
+     "pct": 5.1,
+     "ci_low": 4.0,
+     "ci_high": 6.6
+    },
+    "Flight Attendant Complaints": {
+     "count": 38,
+     "n": 1186,
+     "pct": 3.2,
+     "ci_low": 2.3,
+     "ci_high": 4.4
+    },
+    "longlines": {
+     "count": 29,
+     "n": 1186,
+     "pct": 2.4,
+     "ci_low": 1.7,
+     "ci_high": 3.5
+    },
+    "Damaged Luggage": {
+     "count": 14,
+     "n": 1186,
+     "pct": 1.2,
+     "ci_low": 0.7,
+     "ci_high": 2.0
+    }
+   },
+   "order": [
+    "Customer Service Issue",
+    "Cancelled Flight",
+    "Can't Tell",
+    "Late Flight",
+    "Bad Flight",
+    "Lost Luggage",
+    "Flight Booking Problems",
+    "Flight Attendant Complaints",
+    "longlines",
+    "Damaged Luggage"
+   ]
+  },
+  "Delta": {
+   "tweets": 2222,
+   "negative": {
+    "count": 955,
+    "n": 2222,
+    "pct": 43.0,
+    "ci_low": 40.9,
+    "ci_high": 45.0
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 199,
+     "n": 955,
+     "pct": 20.8,
+     "ci_low": 18.4,
+     "ci_high": 23.5
+    },
+    "Late Flight": {
+     "count": 269,
+     "n": 955,
+     "pct": 28.2,
+     "ci_low": 25.4,
+     "ci_high": 31.1
+    },
+    "Can't Tell": {
+     "count": 186,
+     "n": 955,
+     "pct": 19.5,
+     "ci_low": 17.1,
+     "ci_high": 22.1
+    },
+    "Cancelled Flight": {
+     "count": 51,
+     "n": 955,
+     "pct": 5.3,
+     "ci_low": 4.1,
+     "ci_high": 7.0
+    },
+    "Lost Luggage": {
+     "count": 57,
+     "n": 955,
+     "pct": 6.0,
+     "ci_low": 4.6,
+     "ci_high": 7.7
+    },
+    "Bad Flight": {
+     "count": 64,
+     "n": 955,
+     "pct": 6.7,
+     "ci_low": 5.3,
+     "ci_high": 8.5
+    },
+    "Flight Booking Problems": {
+     "count": 44,
+     "n": 955,
+     "pct": 4.6,
+     "ci_low": 3.4,
+     "ci_high": 6.1
+    },
+    "Flight Attendant Complaints": {
+     "count": 60,
+     "n": 955,
+     "pct": 6.3,
+     "ci_low": 4.9,
+     "ci_high": 8.0
+    },
+    "longlines": {
+     "count": 14,
+     "n": 955,
+     "pct": 1.5,
+     "ci_low": 0.9,
+     "ci_high": 2.4
+    },
+    "Damaged Luggage": {
+     "count": 11,
+     "n": 955,
+     "pct": 1.2,
+     "ci_low": 0.6,
+     "ci_high": 2.1
+    }
+   },
+   "order": [
+    "Late Flight",
+    "Customer Service Issue",
+    "Can't Tell",
+    "Bad Flight",
+    "Flight Attendant Complaints",
+    "Lost Luggage",
+    "Cancelled Flight",
+    "Flight Booking Problems",
+    "longlines",
+    "Damaged Luggage"
+   ]
+  },
+  "Virgin America": {
+   "tweets": 504,
+   "negative": {
+    "count": 181,
+    "n": 504,
+    "pct": 35.9,
+    "ci_low": 31.8,
+    "ci_high": 40.2
+   },
+   "reasons": {
+    "Customer Service Issue": {
+     "count": 60,
+     "n": 181,
+     "pct": 33.1,
+     "ci_low": 26.7,
+     "ci_high": 40.3
+    },
+    "Late Flight": {
+     "count": 17,
+     "n": 181,
+     "pct": 9.4,
+     "ci_low": 5.9,
+     "ci_high": 14.5
+    },
+    "Can't Tell": {
+     "count": 22,
+     "n": 181,
+     "pct": 12.2,
+     "ci_low": 8.2,
+     "ci_high": 17.7
+    },
+    "Cancelled Flight": {
+     "count": 18,
+     "n": 181,
+     "pct": 9.9,
+     "ci_low": 6.4,
+     "ci_high": 15.2
+    },
+    "Lost Luggage": {
+     "count": 5,
+     "n": 181,
+     "pct": 2.8,
+     "ci_low": 1.2,
+     "ci_high": 6.3
+    },
+    "Bad Flight": {
+     "count": 19,
+     "n": 181,
+     "pct": 10.5,
+     "ci_low": 6.8,
+     "ci_high": 15.8
+    },
+    "Flight Booking Problems": {
+     "count": 28,
+     "n": 181,
+     "pct": 15.5,
+     "ci_low": 10.9,
+     "ci_high": 21.4
+    },
+    "Flight Attendant Complaints": {
+     "count": 5,
+     "n": 181,
+     "pct": 2.8,
+     "ci_low": 1.2,
+     "ci_high": 6.3
+    },
+    "longlines": {
+     "count": 3,
+     "n": 181,
+     "pct": 1.7,
+     "ci_low": 0.6,
+     "ci_high": 4.8
+    },
+    "Damaged Luggage": {
+     "count": 4,
+     "n": 181,
+     "pct": 2.2,
+     "ci_low": 0.9,
+     "ci_high": 5.5
+    }
+   },
+   "order": [
+    "Customer Service Issue",
+    "Flight Booking Problems",
+    "Can't Tell",
+    "Bad Flight",
+    "Cancelled Flight",
+    "Late Flight",
+    "Lost Luggage",
+    "Flight Attendant Complaints",
+    "Damaged Luggage",
+    "longlines"
+   ]
+  }
  },
- "kw_damaged_or_dead_hits": 26,
- "kw_damaged_or_dead_ai_agrees": 19,
- "kw_damaged_or_dead_ai_agrees_before_fix": 13,
- "kw_billing_or_cancellation_hits": 131,
- "kw_billing_or_cancellation_ai_agrees": 11,
- "kw_billing_or_cancellation_ai_agrees_before_fix": 11,
- "kw_missing_or_late_hits": 32,
- "kw_missing_or_late_ai_agrees": 15,
- "kw_missing_or_late_ai_agrees_before_fix": 4,
- "kw_disagreements": 144
+ "delta_rows_naming_jetblue": {
+  "count": 2218,
+  "n": 2222,
+  "pct": 99.8,
+  "ci_low": 99.5,
+  "ci_high": 99.9
+ },
+ "repeated_ids_by_airline": {
+  "American": 155
+ },
+ "reason_confidence": {
+  "median": 0.681,
+  "full_agreement": {
+   "count": 3415,
+   "n": 9084,
+   "pct": 37.6,
+   "ci_low": 36.6,
+   "ci_high": 38.6
+  },
+  "below_0.5": {
+   "count": 1756,
+   "n": 9084,
+   "pct": 19.3,
+   "ci_low": 18.5,
+   "ci_high": 20.2
+  }
+ },
+ "reasons_only_full_agreement": {
+  "Customer Service Issue": {
+   "count": 1309,
+   "n": 3415,
+   "pct": 38.3,
+   "ci_low": 36.7,
+   "ci_high": 40.0
+  },
+  "Late Flight": {
+   "count": 733,
+   "n": 3415,
+   "pct": 21.5,
+   "ci_low": 20.1,
+   "ci_high": 22.9
+  },
+  "Can't Tell": {
+   "count": 222,
+   "n": 3415,
+   "pct": 6.5,
+   "ci_low": 5.7,
+   "ci_high": 7.4
+  },
+  "Cancelled Flight": {
+   "count": 402,
+   "n": 3415,
+   "pct": 11.8,
+   "ci_low": 10.7,
+   "ci_high": 12.9
+  },
+  "Lost Luggage": {
+   "count": 384,
+   "n": 3415,
+   "pct": 11.2,
+   "ci_low": 10.2,
+   "ci_high": 12.3
+  },
+  "Bad Flight": {
+   "count": 117,
+   "n": 3415,
+   "pct": 3.4,
+   "ci_low": 2.9,
+   "ci_high": 4.1
+  },
+  "Flight Booking Problems": {
+   "count": 77,
+   "n": 3415,
+   "pct": 2.3,
+   "ci_low": 1.8,
+   "ci_high": 2.8
+  },
+  "Flight Attendant Complaints": {
+   "count": 119,
+   "n": 3415,
+   "pct": 3.5,
+   "ci_low": 2.9,
+   "ci_high": 4.2
+  },
+  "longlines": {
+   "count": 25,
+   "n": 3415,
+   "pct": 0.7,
+   "ci_low": 0.5,
+   "ci_high": 1.1
+  },
+  "Damaged Luggage": {
+   "count": 27,
+   "n": 3415,
+   "pct": 0.8,
+   "ci_low": 0.5,
+   "ci_high": 1.1
+  }
+ },
+ "days": {
+  "2015-02-16": {
+   "tweets": 4,
+   "negative": 3,
+   "reasons": {
+    "Late Flight": 2,
+    "Can't Tell": 1
+   }
+  },
+  "2015-02-17": {
+   "tweets": 1408,
+   "negative": 838,
+   "reasons": {
+    "Customer Service Issue": 278,
+    "Late Flight": 142,
+    "Can't Tell": 97,
+    "Cancelled Flight": 93,
+    "Lost Luggage": 62,
+    "Bad Flight": 52,
+    "Flight Attendant Complaints": 50,
+    "Flight Booking Problems": 43,
+    "Damaged Luggage": 11,
+    "longlines": 10
+   }
+  },
+  "2015-02-18": {
+   "tweets": 1344,
+   "negative": 736,
+   "reasons": {
+    "Customer Service Issue": 222,
+    "Late Flight": 129,
+    "Can't Tell": 98,
+    "Lost Luggage": 72,
+    "Flight Booking Problems": 57,
+    "Bad Flight": 55,
+    "Flight Attendant Complaints": 40,
+    "Cancelled Flight": 36,
+    "longlines": 17,
+    "Damaged Luggage": 10
+   }
+  },
+  "2015-02-19": {
+   "tweets": 1376,
+   "negative": 751,
+   "reasons": {
+    "Customer Service Issue": 199,
+    "Late Flight": 182,
+    "Can't Tell": 110,
+    "Bad Flight": 65,
+    "Flight Booking Problems": 57,
+    "Cancelled Flight": 46,
+    "Flight Attendant Complaints": 35,
+    "Lost Luggage": 34,
+    "longlines": 18,
+    "Damaged Luggage": 5
+   }
+  },
+  "2015-02-20": {
+   "tweets": 1500,
+   "negative": 835,
+   "reasons": {
+    "Customer Service Issue": 231,
+    "Late Flight": 202,
+    "Can't Tell": 122,
+    "Bad Flight": 66,
+    "Lost Luggage": 53,
+    "Flight Booking Problems": 52,
+    "Flight Attendant Complaints": 47,
+    "Cancelled Flight": 45,
+    "longlines": 12,
+    "Damaged Luggage": 5
+   }
+  },
+  "2015-02-21": {
+   "tweets": 1557,
+   "negative": 1049,
+   "reasons": {
+    "Customer Service Issue": 346,
+    "Late Flight": 173,
+    "Cancelled Flight": 131,
+    "Can't Tell": 128,
+    "Lost Luggage": 77,
+    "Bad Flight": 63,
+    "Flight Attendant Complaints": 50,
+    "Flight Booking Problems": 47,
+    "longlines": 27,
+    "Damaged Luggage": 7
+   }
+  },
+  "2015-02-22": {
+   "tweets": 3073,
+   "negative": 2261,
+   "reasons": {
+    "Customer Service Issue": 714,
+    "Late Flight": 454,
+    "Cancelled Flight": 268,
+    "Can't Tell": 239,
+    "Lost Luggage": 169,
+    "Bad Flight": 126,
+    "Flight Attendant Complaints": 123,
+    "Flight Booking Problems": 99,
+    "longlines": 54,
+    "Damaged Luggage": 15
+   }
+  },
+  "2015-02-23": {
+   "tweets": 3026,
+   "negative": 1917,
+   "reasons": {
+    "Customer Service Issue": 674,
+    "Can't Tell": 284,
+    "Late Flight": 279,
+    "Lost Luggage": 187,
+    "Cancelled Flight": 163,
+    "Flight Booking Problems": 117,
+    "Bad Flight": 91,
+    "Flight Attendant Complaints": 84,
+    "longlines": 23,
+    "Damaged Luggage": 15
+   }
+  },
+  "2015-02-24": {
+   "tweets": 1197,
+   "negative": 694,
+   "reasons": {
+    "Customer Service Issue": 219,
+    "Can't Tell": 104,
+    "Late Flight": 89,
+    "Lost Luggage": 64,
+    "Bad Flight": 55,
+    "Cancelled Flight": 49,
+    "Flight Booking Problems": 48,
+    "Flight Attendant Complaints": 45,
+    "longlines": 15,
+    "Damaged Luggage": 6
+   }
+  }
+ },
+ "days_united": {
+  "2015-02-16": {
+   "negative": 2,
+   "reasons": {
+    "Late Flight": 2
+   }
+  },
+  "2015-02-17": {
+   "negative": 272,
+   "reasons": {
+    "Customer Service Issue": 75,
+    "Late Flight": 53,
+    "Can't Tell": 36,
+    "Lost Luggage": 32,
+    "Bad Flight": 22,
+    "Flight Attendant Complaints": 18,
+    "Flight Booking Problems": 16,
+    "Cancelled Flight": 13,
+    "Damaged Luggage": 5,
+    "longlines": 2
+   }
+  },
+  "2015-02-18": {
+   "negative": 257,
+   "reasons": {
+    "Customer Service Issue": 61,
+    "Late Flight": 45,
+    "Can't Tell": 39,
+    "Lost Luggage": 32,
+    "Bad Flight": 28,
+    "Flight Booking Problems": 24,
+    "Cancelled Flight": 14,
+    "Flight Attendant Complaints": 12,
+    "longlines": 2
+   }
+  },
+  "2015-02-19": {
+   "negative": 272,
+   "reasons": {
+    "Customer Service Issue": 84,
+    "Late Flight": 71,
+    "Can't Tell": 38,
+    "Lost Luggage": 16,
+    "Cancelled Flight": 14,
+    "Bad Flight": 14,
+    "Flight Booking Problems": 13,
+    "Flight Attendant Complaints": 13,
+    "longlines": 8,
+    "Damaged Luggage": 1
+   }
+  },
+  "2015-02-20": {
+   "negative": 342,
+   "reasons": {
+    "Customer Service Issue": 91,
+    "Late Flight": 77,
+    "Can't Tell": 49,
+    "Lost Luggage": 26,
+    "Bad Flight": 25,
+    "Flight Attendant Complaints": 24,
+    "Flight Booking Problems": 24,
+    "Cancelled Flight": 16,
+    "longlines": 6,
+    "Damaged Luggage": 4
+   }
+  },
+  "2015-02-21": {
+   "negative": 365,
+   "reasons": {
+    "Customer Service Issue": 85,
+    "Late Flight": 64,
+    "Can't Tell": 62,
+    "Bad Flight": 42,
+    "Cancelled Flight": 31,
+    "Flight Attendant Complaints": 28,
+    "Lost Luggage": 27,
+    "Flight Booking Problems": 14,
+    "longlines": 10,
+    "Damaged Luggage": 2
+   }
+  },
+  "2015-02-22": {
+   "negative": 532,
+   "reasons": {
+    "Customer Service Issue": 127,
+    "Late Flight": 118,
+    "Lost Luggage": 64,
+    "Can't Tell": 62,
+    "Cancelled Flight": 50,
+    "Bad Flight": 45,
+    "Flight Attendant Complaints": 29,
+    "Flight Booking Problems": 22,
+    "longlines": 11,
+    "Damaged Luggage": 4
+   }
+  },
+  "2015-02-23": {
+   "negative": 449,
+   "reasons": {
+    "Customer Service Issue": 110,
+    "Late Flight": 78,
+    "Can't Tell": 68,
+    "Lost Luggage": 57,
+    "Cancelled Flight": 37,
+    "Flight Attendant Complaints": 35,
+    "Bad Flight": 32,
+    "Flight Booking Problems": 22,
+    "longlines": 7,
+    "Damaged Luggage": 3
+   }
+  },
+  "2015-02-24": {
+   "negative": 142,
+   "reasons": {
+    "Customer Service Issue": 48,
+    "Can't Tell": 25,
+    "Late Flight": 17,
+    "Lost Luggage": 15,
+    "Flight Booking Problems": 9,
+    "Flight Attendant Complaints": 9,
+    "Bad Flight": 8,
+    "Cancelled Flight": 6,
+    "Damaged Luggage": 3,
+    "longlines": 2
+   }
+  }
+ },
+ "label_words_in_text": {
+  "negative_tweets": {
+   "count": 1214,
+   "n": 9084,
+   "pct": 13.4,
+   "ci_low": 12.7,
+   "ci_high": 14.1
+  },
+  "in_test_sample_before_repair": 60
+ },
+ "sampling": {
+  "seed": 20150224,
+  "pool": 9082,
+  "dev": 100,
+  "test": 500
+ }
 }

@@ -1,5 +1,6 @@
 pandas
-openpyxl
+numpy
 matplotlib
 python-docx
+openpyxl
 reportlab
