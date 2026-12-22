@@ -1,0 +1,13 @@
+{
+ "seed": 20150225,
+ "population": {
+  "Other five": 2201,
+  "United": 681
+ },
+ "sample": {
+  "Other five": 300,
+  "United": 300
+ },
+ "pilot": 40,
+ "read_twice": 120
+}

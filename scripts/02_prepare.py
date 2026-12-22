@@ -1,7 +1,7 @@
 """Step 2: remove duplicates, count the human labels, and draw the samples for the AI.
 Run: python3 scripts/02_prepare.py
 Writes outputs/key_numbers.json (counts only) and data/private/ (tweet text; not in git)."""
-import html, json, os, re
+import json, os
 from common import *
 SEED, N_DEV, N_TEST = 20150224, 100, 500
 os.makedirs("data/private", exist_ok=True)
@@ -30,10 +30,6 @@ N = {
  "days_united": {day: {"negative": len(x), "reasons": x.negativereason.value_counts().to_dict()} for day, x in neg[neg.airline == "United"].groupby("day")},
 }
 # samples: random negative tweets; a text appears only once, so nothing is in both sets
-OWN = {"united", "usairways", "americanair", "southwestair", "jetblue", "virginamerica", "delta"}
-def clean(t):
-    t = re.sub(r"@(\w+)", lambda m: m.group(0) if m.group(1).lower() in OWN else "@user", html.unescape(t))
-    return re.sub(r"\s+", " ", t).strip()
 pool = neg.assign(clean=neg.text.map(clean)); pool = pool[~pool.clean.str.lower().duplicated()]
 s = pool.sample(N_DEV + N_TEST, random_state=SEED)
 s["clean"] = s.clean.map(undo_label_words)

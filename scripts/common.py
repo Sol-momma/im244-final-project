@@ -1,5 +1,5 @@
 """Shared by the numbered scripts: loading, removing duplicates, and 95% intervals."""
-import math
+import html, math, re
 import pandas as pd
 RAW = "data/raw/Tweets.csv"
 LABELS = ["Customer Service Issue", "Late Flight", "Can't Tell", "Cancelled Flight", "Lost Luggage", "Bad Flight",
@@ -29,3 +29,8 @@ def wilson(k, n, z=1.959964):
 def share(k, n):
     lo, hi = wilson(k, n)
     return {"count": int(k), "n": int(n), "pct": round(float(100*k/n), 1), "ci_low": lo, "ci_high": hi}
+
+OWN = {"united", "usairways", "americanair", "southwestair", "jetblue", "virginamerica", "delta"}
+def clean(t):
+    t = re.sub(r"@(\w+)", lambda m: m.group(0) if m.group(1).lower() in OWN else "@user", html.unescape(t))
+    return re.sub(r"\s+", " ", t).strip()
