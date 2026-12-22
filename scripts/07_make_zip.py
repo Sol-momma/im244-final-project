@@ -39,7 +39,7 @@ if os.path.exists(PDF):
     main = app[0] if app else len(pages)
     print(f"PDF: {len(pages)} pages, {main} before the appendix (limit {MAX_PAGES})")
     if main > MAX_PAGES: problems.append(f"main text is {main} pages, limit {MAX_PAGES}")
-else: problems.append(f"{PDF} not found: run scripts/06_docx_to_pdf.sh or save as PDF in Word")
+else: problems.append(f"{PDF} not found: run scripts/06_docx_to_pdf.py")
 
 files = [PDF, RAW]
 share = sorted(glob.glob(os.path.join(os.environ.get("IM244_SHARE", "../share"), "*.xlsx")))

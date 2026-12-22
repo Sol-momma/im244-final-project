@@ -120,7 +120,7 @@ doc.add_page_break()
 h1("Executive Summary")
 bullet(f"Problem: a subscription-box seller wants to know which problem to fix first. {N['low_reviews']:,} of {N['total_reviews']:,} Amazon reviews ({N['low_share_pct']}%) give 1 or 2 stars.")
 bullet(f"Finding: in a random sample of {N['sample_n']} low-rated reviews labelled by a GenAI model, the top complaint reasons were value for money ({S['value_for_money']['pct']}%) and item quality or selection ({S['item_quality_or_selection']['pct']}%). Damaged, missing and billing problems together were {round(S['damaged_or_dead']['pct']+S['missing_or_late']['pct']+S['billing_or_cancellation']['pct'],1)}%.")
-bullet(f"Checking the AI: the model ignored an explicit rule in several reviews (e.g. 'Box was damaged' labelled other). A keyword cross-check plus a second question fixed {N['recheck_relabelled']} labels; 100-review human check: [要記入: result, or say that it was not done].")
+bullet(f"Checking the AI: the model ignored an explicit rule in several reviews (e.g. 'Box was damaged' labelled other). A keyword cross-check plus a second question changed {N['recheck_relabelled']} labels; 100-review human check: [要記入: result, or say that it was not done].")
 V = f"{S['value_for_money']['pct']}%"
 AGREE = "[要確認: 門間さんの案。班員の同意と、100件の確認で順位が変わらないかを確かめたら、この注を消す]"
 box(f"Top recommendation: Value for money is the most common complaint ({V} of {N['sample_n']} sampled 1-2 star reviews, labelled by AI), so the business should first make the contents of the box worth the price, measured by ________. [要記入: KPI] {AGREE}")
@@ -137,22 +137,23 @@ table([
  ["Size", f"{N['total_reviews']:,} reviews, 13 columns (review_id, rating, title, text, date, helpful_vote, verified_purchase, asin, parent_asin, user_id, vader_compound, vader_label, mentions_cancel)"],
  ["Ratings", ", ".join(f"{k} star: {v:,}" for k, v in N["rating_counts"].items())],
  ["Used", f"{N['low_reviews']:,} reviews with 1-2 stars (all have text). Columns: rating, title, text, date, vader_label, mentions_cancel"],
- ["Cleaning", "3 reviews have empty text (none in the 1-2 star group). user_id dropped before any AI step. 236 reviews repeat another review's exact title and text (kept, listed as a limit). Text cut at 1,500 characters for the AI (5 sampled reviews were longer)."],
+ ["Cleaning", "3 reviews have empty text (none in the 1-2 star group). The labelling model was given only the title and text, not user_id. 236 reviews repeat an earlier review's exact title and text; they were kept (none are in the 500-review sample). Text cut at 1,500 characters for the AI (5 sampled reviews were longer)."],
  ["Sample", f"60 random reviews (seed 7) to design the labels, kept out of the count; then {N['sample_n']} random 1-2 star reviews (seed 2026) for labelling; the first 100 of them form the manual-check set."],
- ["Limits","Amazon reviewers only; one main reason per review; no sales or churn data, so the share of complaints is not the share of lost revenue; the sample gives about plus or minus 4 percentage points for the biggest label."],
+ ["Limits","Amazon reviewers only; one main reason per review; no sales or churn data, so the share of complaints is not the share of lost revenue; the sample gives about plus or minus 4 percentage points for the biggest label; the 236 repeated reviews are still counted in the totals for all 16,205 reviews."],
 ], widths=[3,13])
-fig(F+"fig2_ratings.png", f"Figure 1. Star ratings of all {N['total_reviews']:,} reviews (scripts/02_analyze.py).", 4.6)
+fig(F+"fig2_ratings.png", f"Figure 1. Star ratings of all {N['total_reviews']:,} reviews. {N['low_reviews']:,} ({N['low_share_pct']}%) have 1 or 2 stars.", 4.6)
 
-h1("3. How I Used AI")
+h1("3. GenAI Workflow: How We Used AI")
 table([
  ["Step","Tool","What it did","Who checked"],
  ["Data prep","Python (pandas), code written with an AI assistant","Count, clean, sample (scripts/01_prepare.py)","[要記入: 誰が実行して確認したか]"],
  ["Label design","AI assistant (Grok Bot)","Proposed 9 labels from 60 reviews; 10th label added after an error","[要記入]"],
  ["Labelling","Grok Bot decision model, choice question","One main reason per review, 8 reviews per call, probabilities returned","Keyword cross-check, second question; manual check: [要記入: done or not done]"],
- ["Re-check","Same model, yes/no question","Asked again for 41 flagged reviews","Script applies threshold 0.7"],
+ ["Re-check","Same model, yes/no question","Answered 41 yes/no questions about 40 flagged reviews","Script applies threshold 0.7"],
  ["Charts","Python (matplotlib)","Figures 1-3","Numbers in outputs/key_numbers.json"],
 ], widths=[2.6,3.8,6,3.6])
-para("Prompt improvement (full text in ai_files/prompts.md):")
+para("Why these tools: ________ [要記入: この道具を使った理由]")
+para("Prompt improvement (full text of every version in ai_files/prompts.md):")
 table([
  ["Version","Change","Why"],
  ["v1","Pick one main reason; specific problem before 'not worth it'","First version"],
@@ -160,53 +161,56 @@ table([
  ["v3 (final)","Added customer_service label and rule 'order never arrived = missing_or_late'","v2 called 'order never arrived, support ignored us' value_for_money"],
 ], widths=[2.2,8,5.8])
 
+crit = json.load(open("ai_files/config/criteria_v3_final.json", encoding="utf-8"))
+para("Key prompt (v3, final), sent with each review and the 10 label definitions:")
+para(crit["instruction_template"].replace("`", ""), italic=True)
+for r_ in doc.paragraphs[-1].runs: r_.font.size = Pt(10)
+
 h1("4. Results")
 fig(F+"fig1_complaints.png", f"Figure 2. Main complaint reason in {N['sample_n']} sampled 1-2 star reviews, AI label after the fix in Section 5, with 95% Wilson intervals.", 5.6)
 table([["Reason","Count","Share","95% CI","Estimated in all 4,067"]]+[[r["label"],str(r["count"]),f"{r['pct']}%",f"{r['ci_low']}-{r['ci_high']}%",f"{r['est_all_low_reviews']:,}"] for r in N["complaint_shares"]], widths=[5,2,2,3,4], size=10)
 bullet(f"Cancellation words: {N['low_mentions_cancel_pct']}% of 1-2 star reviews mention cancelling, versus {N['high_mentions_cancel_pct']}% of 4-5 star reviews (column mentions_cancel).")
 by = N["by_year"]
 bullet("Share of 1-2 star reviews by year: " + ", ".join(f"{y} {v['low_pct']}%" for y, v in by.items()) + ".")
-fig(F+"fig3_by_year.png", "Figure 3. Share of 1-2 star reviews by year.", 4.6)
+fig(F+"fig3_by_year.png", f"Figure 3. Share of 1-2 star reviews by year. Lowest in 2017 ({by['2017']['low_pct']}%), highest in 2018 ({by['2018']['low_pct']}%). The data does not show why.", 4.6)
 box("What these results mean for the seller (3-4 sentences): The biggest group is ________, which means ________. The smaller groups (damaged, missing, billing) matter because ________. [要記入: 班の言葉で]")
 
 h1("5. Checking the AI")
-para("Five checks were run. All results come from the files named.")
+para("The checks below were done with scripts and AI assistants, not by people. All results come from the files named.")
 table([
  ["Check","Result","File"],
  ["Prompt v1 vs v3 on the same 100 reviews", f"Same label in {N['v1_v3_agree']} of {N['v1_v3_n']}. Most changes moved into other_or_unclear (item_quality -> other: 8).", "raw_outputs/check100_v1.json"],
  ["Keyword cross-check (damage words)", f"{N['kw_damaged_or_dead_hits']} reviews; AI agreed in {N['kw_damaged_or_dead_ai_agrees_before_fix']} before the fix, {N['kw_damaged_or_dead_ai_agrees']} after", "outputs/keyword_vs_ai_disagreements.csv"],
  ["Keyword cross-check (missing words)", f"{N['kw_missing_or_late_hits']} reviews; AI agreed in {N['kw_missing_or_late_ai_agrees_before_fix']} before, {N['kw_missing_or_late_ai_agrees']} after", "same"],
- ["Model confidence", f"{N['conf_below_05']} of {N['sample_n']} labels below 0.5 (median {N['conf_median']}); most were other_or_unclear ({N['conf_below_05_by_label'].get('other_or_unclear',0)})", "raw_outputs/main_v3_sample500.json"],
+ ["Keyword cross-check (billing or cancellation words)", f"{N['kw_billing_or_cancellation_hits']} reviews; AI agreed in {N['kw_billing_or_cancellation_ai_agrees']}. These were not asked again. The rule also matches reviews that only mention cancelling or a refund.", "same"],
+ ["Model confidence", f"{N['conf_below_05']} of {N['sample_n']} labels below 0.5 (median {N['conf_median']}); the largest group was other_or_unclear ({N['conf_below_05_by_label'].get('other_or_unclear',0)})", "raw_outputs/main_v3_sample500.json"],
  ["VADER (older sentiment model in the file)", f"Called {N['low_vader_positive']:,} of {N['low_reviews']:,} 1-2 star reviews ({N['low_vader_positive_pct']}%) 'positive'", "data column vader_label"],
+ ["Recalculation", "Scripts 01 and 02 were rerun on the original file by Claude Code on 2026-12-22. Every value in key_numbers.json was the same.", "outputs/key_numbers.json"],
 ], widths=[4.3,8.2,3.5], size=10)
 h2("AI errors found and what was changed")
 table([
  ["Review","What the AI said","What the review says","Fix"],
  ["9777","misleading_description (v1)","'Completely broken plant, and the other plant was dehydrated'","Rule 1 in prompt v2: fixed"],
- ["13684","value_for_money (v1, v2, v3)","Gift order never arrived; support confused","Rule 2b added in v3: NOT fixed [要確認: the first draft said this review was sent to the manual check, but 13684 is not in the 100-review set]"],
+ ["13684","value_for_money (v1, v2, v3)","Gift order never arrived; support confused","Rule 2b added in v3: NOT fixed. It is one of the 60 label-design reviews, so it is not in the 500-review sample or the 100-review check"],
  ["1593","other_or_unclear, conf 0.19","'Box was damaged ...'","Second question p=0.85: relabelled damaged_or_dead"],
  ["15414","value_for_money, conf 0.97","'Missing pieces, couldn't even complete the project'","Second question p=0.97: relabelled missing_or_late"],
- ["11998","repeated_items","'sends me dead flowers' (second time)","Second question also missed it (p=0.18): still wrong, manual check"],
+ ["11998","repeated_items","'sends me dead flowers' (second time)","Second question also missed it (p=0.18): still wrong; it is in the 100-review check"],
  ["2704 (keyword)","value_for_money","'cheaply made and easily broken' (broke in use)","Keyword rule was wrong here; AI label kept"],
 ], widths=[2.2,3.6,6.4,3.8], size=10)
-para(f"Fix applied: for the 41 cases where the keyword rule and the AI disagreed, the model was asked a yes/no question [要確認: 41 questions cover 40 different reviews, because review 2399 was asked twice]; if p >= 0.7 the specific label replaced the first one ({N['recheck_relabelled']} labels changed). The AI errors above were found by the AI assistant reading the flagged reviews, not by a person.")
-box("Manual check: we labelled ____ of 100 reviews ourselves without looking at the AI column. Agreement with the AI: ____% (scripts/04_score_manual_check.py). The AI was most often wrong about ________. [要記入: 班でラベルを付けてから記入。未実施のまま「確認した」と書かない]")
+para(f"Fix applied: for the 41 cases where the keyword rule and the AI disagreed, the model was asked a yes/no question (41 questions about 40 different reviews, because one review was flagged by two rules); if p >= 0.7 the specific label replaced the first one ({N['recheck_relabelled']} labels changed). The AI errors above were found by the AI assistant reading the flagged reviews, not by a person.")
+box("Manual check: the sheets had the original review and a Japanese translation made by Claude, and did not show the AI labels. We labelled ____ of 100 reviews ourselves (1121765: ____, 1123565: ____, 1121762: ____, 1131663: ____). Agreement with the AI: ____% (95% interval ____ to ____%; scripts/04_score_manual_check.py). The AI was most often wrong about ________. [要記入: outputs/human_check_summary.json の数字と、実際に記入した人の件数を書く。していなければ「していない」と書く] If fewer than 100: The sheets were filled from the top, in review_id order within each group of 25, so the labelled part may not represent all 100 reviews. [要記入: 100件そろったら、この1文を消す]")
 
 h1("6. Recommendations")
-para("[要記入: choose 2-3 actions, fill the table, then delete this line and the three candidates below] Candidates linked to the findings (choose, change or reject):")
-bullet(f"Value for money ({S['value_for_money']['pct']}%): show item count and retail value on the listing; KPI: share of value complaints.")
-bullet(f"Item quality or selection ({S['item_quality_or_selection']['pct']}%): preference survey at sign-up; KPI: 1-2 star share per month.")
-bullet(f"Damaged or missing ({round(S['damaged_or_dead']['pct']+S['missing_or_late']['pct'],1)}%): packaging check and fast replacement; KPI: damaged/missing complaints per 1,000 boxes.")
 table([["#","Action","Linked finding","Cost (estimate, assumption)","Expected benefit (ROI)","KPI and target","Priority"],
  ["1",f"Make the contents of the box worth the price {AGREE}",f"Value for money is the most common complaint: {V} of {N['sample_n']} (AI labels)","[要記入]","[要記入]","[要記入]","1"],
- ["2","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]"]], widths=[0.8,3.2,2,2,3,2.6,1.4], size=10)
+ ["2","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]"]], widths=[0.8,3.3,2.9,2.6,2.3,2.3,1.8], size=10)
 
 h1("7. Risks and Limits")
 table([
  ["Risk","In this project","Control"],
- ["Privacy","Reviews include user_id","user_id dropped before any AI step; raw file and review text kept out of git"],
+ ["Privacy","Reviews include user_id","The labelling model was given only titles and text; the raw file and full review text are kept out of git"],
  ["Bias","Only people who write Amazon reviews; long angry reviews may differ","Random sample; report intervals; do not read shares as revenue loss"],
- ["Wrong answers","Model ignored explicit rules and was sometimes confident and wrong (15414, conf 0.97)","Keyword cross-check, second question, 100-review human check"],
+ ["Wrong answers","Model ignored explicit rules and was sometimes confident and wrong (15414, conf 0.97)","Keyword cross-check and second question; 100-review human check: [要記入: done or not done]"],
 ], widths=[2.8,6.6,6.6], size=10)
 box("What we would not trust the AI to do here: ________ [要記入: 班の言葉で]")
 
@@ -219,21 +223,24 @@ table([["Student ID","Name","Part done"],
 
 h1("8. Conclusion")
 box(f"Our one-sentence conclusion: The most common complaint is value for money ({V} of {N['sample_n']} sampled 1-2 star reviews, labelled by AI), so the seller should make the contents of the box worth the price. {AGREE}")
+box("Next steps: ________ [要記入: 班の言葉で]")
 box("Reflection (2-3 sentences): What surprised us about the AI was ________. Next time we would ________. [要記入: 班の言葉で]")
-para("AI use statement: We used the Grok Bot assistant and its decision model for label design, review labelling, code drafting and the first report draft, Claude Code for organising the files, adapting the scripts and draft to a team and rerunning the analysis, and Python for counting and charts. [要記入: add any AI tool a member used, or delete this note] All figures were checked against the review file and outputs/key_numbers.json. The analysis and recommendations are our own. [要確認: keep the last sentence only after the team has written Sections 4, 6 and 8]")
-para("AI folder: prompts.md, chat_log.md, claude_code_work_record.md, config/ (criteria_v1, v2, v3_final, AGENTS.md), raw_outputs/ (pilot, main, check100, recheck), generated_code/classify_cells.ts. Code: scripts/01-05. Data: data/raw/ in the zip, source in data/README.md.")
+para("AI folder: prompts.md, chat_log.md, claude_code_work_record.md, config/ (criteria_v1, v2, v3_final, AGENTS.md), raw_outputs/ (pilot, main, check100, recheck), generated_code/classify_cells.ts. Code: scripts/01-07. Data: data/raw/ in the zip, source in data/README.md.")
+para("AI use statement: We used the Grok Bot assistant and its decision model for label design, review labelling, code drafting and the first report draft, Claude Code for organising the files, adapting the scripts and draft to a team, rerunning the analysis, translating the 100 check reviews into Japanese and putting our answers into English, and Python for counting and charts. [要記入: add any AI tool a member used, or delete this note] All figures were checked against the review file and outputs/key_numbers.json. The analysis and recommendations are our own. [要確認: keep the last sentence only after the team has written Sections 4, 6 and 8]")
 h1("References")
 para("[要確認] Hou, Y., Li, J., He, Z., Yan, A., Chen, X., & McAuley, J. (2024). Bridging language and items for retrieval and recommendation. arXiv:2403.03952. (Amazon Reviews 2023; confirm this is the source of the course file.)")
 para("Bhatt, P. C. (2026). IM244 final project instructions [Course handout]. Yuan Ze University.")
 
 doc.add_page_break()
 h1("Appendix A: AI Use Log")
-table([["#","Step","Prompt / question","Output file"],
- ["1","Label design","Read 60 reviews, propose labels","config/criteria_v1.json"],
- ["2","Pilot v1, v2, v3 (8 reviews each)","prompts.md items 2-4","raw_outputs/pilot_*.json"],
- ["3","Main labelling, 500 reviews","prompt v3","raw_outputs/main_v3_sample500.json"],
- ["4","v1 on 100 check reviews","prompt v1","raw_outputs/check100_v1.json"],
- ["5","Second question, 41 reviews","yes/no questions, prompts.md item 6","raw_outputs/recheck_yesno.json"]], widths=[0.8,4.5,6,4.7], size=10)
+table([["#","Step (tool)","Prompt / question","Output file"],
+ ["1","Label design (Grok Bot)","Read 60 reviews, propose labels","config/criteria_v1.json"],
+ ["2","Pilot v1, v2, v3, 8 reviews each (Grok Bot decision model)","prompts.md items 2-4","raw_outputs/pilot_*.json"],
+ ["3","Main labelling, 500 reviews (same model)","prompt v3","raw_outputs/main_v3_sample500.json"],
+ ["4","v1 on 100 check reviews (same model)","prompt v1","raw_outputs/check100_v1.json"],
+ ["5","Second question, 41 questions about 40 reviews (same model)","yes/no questions, prompts.md item 6","raw_outputs/recheck_yesno.json"],
+ ["6","File organisation, rerun, translation of 100 reviews, English wording of our answers (Claude Code)","claude_code_work_record.md","outputs/translations_ja_100.json, scripts/03-07"]], widths=[0.8,4.5,6,4.7], size=10)
+para("Chat records: ai_files/chat_log.md (condensed log of the Grok Bot session) and ai_files/claude_code_work_record.md (summary of the Claude Code session). [要確認: 元のチャットを書き出して ai_files に入れたら、この文を直す]")
 h1("Appendix B: Contribution")
 para("See the table 'Who Did What' after Section 7.")
 

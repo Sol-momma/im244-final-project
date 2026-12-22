@@ -1,6 +1,7 @@
 """Step 3: make one sheet per team member for the human check, 25 reviews each, no overlap.
 Run: python3 scripts/03_make_manual_check.py
-Writes 分類_1_門間壯宇.xlsx ... 分類_4_今村雛乃.xlsx to ../share (or the folder in IM244_SHARE), outside git.
+Writes 分類_1_門間壯宇.xlsx ... 分類_4_今村雛乃.xlsx, and 分類_1b_門間壯宇_残り75件.xlsx (the other three
+members' 75 reviews in that order, for So Momma to go through as far as time allows), to ../share (or the folder in IM244_SHARE), outside git.
 The sheets never contain the AI's label, its confidence or a mark for doubted reviews. The split is the random
 sample order and each sheet is sorted by review_id, so the order says nothing about the AI's answers.
 Existing files are never overwritten."""
@@ -31,6 +32,10 @@ GUIDE = [
     "AIの分類はこのファイルに入っていません。全員が終わるまで、レポートの第5章と、リポジトリの outputs/ と ai_files/ は見ないでください。",
     "分類をAIに聞かないでください。ほかの人とも、終わるまで答えを見せ合わないでください。",
 ]
+GUIDE_1B = [
+    "これは、岩瀨さん25件、内田さん25件、今村さん25件の担当分を、この順に並べた75件です。{name}さんが自分の目で分類するための表です。",
+    "上から順に1件ずつ進めてください。途中でやめてもかまいません。埋まった件数だけで集計します。飛ばしたり、選びやすいものだけを選んだりしないでください。",
+] + GUIDE[1:]
 RULES = [
     "ルール1：届いた時点で壊れていた、つぶれていた、枯れていた、乾ききっていた、期限切れだった物があれば、ほかの不満があっても damaged_or_dead。",
     "ルール2：それ以外で具体的な問題（届かない・遅い、請求・解約、健康、説明と違う、同じ物）が書かれていれば、value_for_money よりそちらを選ぶ。",
@@ -54,7 +59,7 @@ assert len(check) == 100 and set(ja) == set(check["review_id"].astype(str))
 def clean(s): return html.unescape(re.sub(r"<br\s*/?>", "\n", s)).strip()
 def lines(s, per_line): return sum(max(1, math.ceil(len(x) / per_line)) for x in s.split("\n"))
 
-def write(path, name, rows):
+def write(path, name, rows, guide=GUIDE):
     if os.path.exists(path):
         print("kept (already exists):", path); return
     wb = Workbook(); g = wb.active; g.title = "はじめに"
@@ -64,8 +69,7 @@ def write(path, name, rows):
             c.alignment = WRAP; c.font = Font(bold=bold)
             if fill: c.fill = fill
     put([f"100件の手作業の分類：{name}"], bold=True)
-    first = len(GUIDE) + len(RULES)
-    for t in GUIDE: put([t.format(name=name)])
+    for t in guide: put([t.format(name=name)])
     put(["優先ルール（AIに渡した指示 v3 と同じ）"], bold=True)
     for t in RULES: put([t])
     for r in range(1, g.max_row + 1):
@@ -76,7 +80,7 @@ def write(path, name, rows):
     for col, w in zip("ABC", (46, 62, 70)): g.column_dimensions[col].width = w
 
     ws = wb.create_sheet("分類"); ws.append(HEADERS)
-    for n, r in enumerate(rows.sort_values("review_id").itertuples(), 1):
+    for n, r in enumerate(rows.itertuples(), 1):
         t = ja[str(r.review_id)]
         en = f"[{clean(r.title)}]\n{clean(r.text)}"; jp = f"［{t['title_ja']}］\n{t['text_ja']}"
         ws.append([n, r.review_id])
@@ -95,4 +99,6 @@ def write(path, name, rows):
     wb.save(path); print("wrote:", path, len(rows), "reviews")
 
 os.makedirs(SHARE, exist_ok=True)
-for k, name in enumerate(MEMBERS): write(os.path.join(SHARE, f"分類_{k+1}_{name}.xlsx"), name, check.iloc[25*k:25*(k+1)])
+parts = [check.iloc[25*k:25*(k+1)].sort_values("review_id") for k in range(4)]
+for k, name in enumerate(MEMBERS): write(os.path.join(SHARE, f"分類_{k+1}_{name}.xlsx"), name, parts[k])
+write(os.path.join(SHARE, f"分類_1b_{MEMBERS[0]}_残り75件.xlsx"), MEMBERS[0], pd.concat(parts[1:]), GUIDE_1B)
