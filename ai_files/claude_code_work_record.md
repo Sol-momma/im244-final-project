@@ -11,6 +11,7 @@ Model: Claude Opus 5.6, in Claude Code. The requests came from So Momma through 
 3. Add the four names and student IDs. Leave each member's part blank.
 
 4. Make four sheets of 25 reviews, one per member, with a Japanese translation and without any sign of the AI's answer.
+5. So Momma's answer about the recommendation, in the original words: 「値段に見合う中身にするべき 一番不満が多いから」
 
 ## What the AI did
 
@@ -19,6 +20,7 @@ Model: Claude Opus 5.6, in Claude Code. The requests came from So Momma through 
 - Changed the scripts: 02 no longer writes the manual-check sheet and now writes outputs/ai_labels_500.csv; the chart labels no longer overlap the error bars. Wrote 03 (sheets for the four members, without AI answers), 04 (scoring, rewritten; tested with dummy labels on a throwaway copy that was not kept in the project), 06 (PDF) and 07 (zip). Changed 05 to a team report.
 - Wrote README.md, README.ja.md, ANSWERS_NEEDED.ja.md and data/README.md. Translated the label meanings into Japanese for the manual-check sheets.
 - Translated the titles and texts of the 100 check reviews from English into Japanese (Claude Opus 5.6, written directly in the session, no separate prompt). No person has checked the translations. The sheets say so and tell members to decide by the original text. The translations are in outputs/translations_ja_100.json, which is kept out of git because it contains review text, and is added to the submission zip.
+- Translated So Momma's answer above into English and put it in the Executive Summary, the first row of Section 6 and Section 8. The opinion is So Momma's; the English wording and the figure 33.4% (from outputs/key_numbers.json) were added by the AI. The other three members had not confirmed it at that time. Cost, benefit and KPI were left blank.
 - Found four mismatches in the draft report (listed in README.md).
 
 ## What the AI did not do

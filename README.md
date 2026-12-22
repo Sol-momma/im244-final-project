@@ -64,7 +64,7 @@ From the teacher's two documents: [submission instructions (12/9)](course-instru
 | Business problem and data (10) | Partly done | Question, size, cleaning and limits are written. "Why it matters" is blank. The original data source is not verified |
 | Analysis and results (25) | Partly done | Three charts and one table. A rerun matches [key_numbers.json](outputs/key_numbers.json). What the results mean for the seller is blank |
 | Checking the AI (20) | Partly done | Five checks and six real cases (five AI errors, one error of the word rule) are written ([raw_outputs](ai_files/raw_outputs/)). The human check of 100 reviews is not done |
-| Recommendations (15) | To do | Only three candidate ideas. The choice, cost, benefit, KPI (the number that shows success) and priority are blank |
+| Recommendations (15) | Partly done | The first action is So Momma's proposal (make the contents worth the price); the other members have not confirmed it. Cost, benefit, KPI (the number that shows success) and further actions are blank |
 | Risks and limits (10) | Partly done | Privacy, bias and wrong answers are written. What not to trust the AI with is blank |
 | AI files and honesty (10) | Partly done | Prompts, settings, raw answers and code are in [ai_files](ai_files/). The chat exists only as a condensed log, and whether that is accepted is not verified. Who did what is blank |
 | Writing and layout (10) | Not verified | All four names and IDs are on the cover. There is no PDF yet, so page count and appearance are unchecked |

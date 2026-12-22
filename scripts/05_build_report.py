@@ -121,7 +121,9 @@ h1("Executive Summary")
 bullet(f"Problem: a subscription-box seller wants to know which problem to fix first. {N['low_reviews']:,} of {N['total_reviews']:,} Amazon reviews ({N['low_share_pct']}%) give 1 or 2 stars.")
 bullet(f"Finding: in a random sample of {N['sample_n']} low-rated reviews labelled by a GenAI model, the top complaint reasons were value for money ({S['value_for_money']['pct']}%) and item quality or selection ({S['item_quality_or_selection']['pct']}%). Damaged, missing and billing problems together were {round(S['damaged_or_dead']['pct']+S['missing_or_late']['pct']+S['billing_or_cancellation']['pct'],1)}%.")
 bullet(f"Checking the AI: the model ignored an explicit rule in several reviews (e.g. 'Box was damaged' labelled other). A keyword cross-check plus a second question fixed {N['recheck_relabelled']} labels; 100-review human check: [要記入: result, or say that it was not done].")
-box("Top recommendation, in our own words: Because ____% of complaints are about ________, the business should ________ first, measured by ________. [要記入: 班の言葉で]")
+V = f"{S['value_for_money']['pct']}%"
+AGREE = "[要確認: 門間さんの案。班員の同意と、100件の確認で順位が変わらないかを確かめたら、この注を消す]"
+box(f"Top recommendation: Value for money is the most common complaint ({V} of {N['sample_n']} sampled 1-2 star reviews, labelled by AI), so the business should first make the contents of the box worth the price, measured by ________. [要記入: KPI] {AGREE}")
 
 h1("1. Business Problem")
 para("Business: sellers of subscription boxes on Amazon (beauty, pet, snack, collectible and plant boxes). Decision: which one service problem to fix first with a limited budget. Question: what is the main reason given in 1-2 star reviews, and how often does each reason appear?")
@@ -196,7 +198,7 @@ bullet(f"Value for money ({S['value_for_money']['pct']}%): show item count and r
 bullet(f"Item quality or selection ({S['item_quality_or_selection']['pct']}%): preference survey at sign-up; KPI: 1-2 star share per month.")
 bullet(f"Damaged or missing ({round(S['damaged_or_dead']['pct']+S['missing_or_late']['pct'],1)}%): packaging check and fast replacement; KPI: damaged/missing complaints per 1,000 boxes.")
 table([["#","Action","Linked finding","Cost (estimate, assumption)","Expected benefit (ROI)","KPI and target","Priority"],
- ["1","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]"],
+ ["1",f"Make the contents of the box worth the price {AGREE}",f"Value for money is the most common complaint: {V} of {N['sample_n']} (AI labels)","[要記入]","[要記入]","[要記入]","1"],
  ["2","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]","[要記入]"]], widths=[0.8,3.2,2,2,3,2.6,1.4], size=10)
 
 h1("7. Risks and Limits")
@@ -216,7 +218,7 @@ table([["Student ID","Name","Part done"],
  ["1131663","今村雛乃 (Hinano Imamura)","[要記入: 未定（各自が記入）]"]], widths=[2.6,5.4,8], size=10)
 
 h1("8. Conclusion")
-box("Our one-sentence conclusion: The main reason customers are unhappy is ________, so the seller should ________. [要記入: 班の結論を1文]")
+box(f"Our one-sentence conclusion: The most common complaint is value for money ({V} of {N['sample_n']} sampled 1-2 star reviews, labelled by AI), so the seller should make the contents of the box worth the price. {AGREE}")
 box("Reflection (2-3 sentences): What surprised us about the AI was ________. Next time we would ________. [要記入: 班の言葉で]")
 para("AI use statement: We used the Grok Bot assistant and its decision model for label design, review labelling, code drafting and the first report draft, Claude Code for organising the files, adapting the scripts and draft to a team and rerunning the analysis, and Python for counting and charts. [要記入: add any AI tool a member used, or delete this note] All figures were checked against the review file and outputs/key_numbers.json. The analysis and recommendations are our own. [要確認: keep the last sentence only after the team has written Sections 4, 6 and 8]")
 para("AI folder: prompts.md, chat_log.md, claude_code_work_record.md, config/ (criteria_v1, v2, v3_final, AGENTS.md), raw_outputs/ (pilot, main, check100, recheck), generated_code/classify_cells.ts. Code: scripts/01-05. Data: data/raw/ in the zip, source in data/README.md.")
