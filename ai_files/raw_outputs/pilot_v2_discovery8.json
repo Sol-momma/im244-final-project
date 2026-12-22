@@ -1,0 +1,143 @@
+{
+ "prompt_version": "v2",
+ "items": [
+  9777,
+  6906,
+  14705,
+  8387,
+  4585,
+  13684,
+  5165,
+  1514
+ ],
+ "answers": {
+  "item1": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.00004782877045546014,
+    "damaged_or_dead": 0.7175199281884124,
+    "health_or_safety": 0.00031936228804569814,
+    "item_quality_or_selection": 0.010048960476857402,
+    "misleading_description": 0.25509944745544944,
+    "missing_or_late": 0.0025581007207741164,
+    "other_or_unclear": 0.01250370054950374,
+    "repeated_items": 0.0001153300678961976,
+    "value_for_money": 0.0017873414826057067
+   },
+   "confidence": 0.6822099192119639,
+   "choice": "damaged_or_dead"
+  },
+  "item2": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.00007220711188015353,
+    "damaged_or_dead": 0.000028313409903908703,
+    "health_or_safety": 0.9801361649435472,
+    "item_quality_or_selection": 0.013940324176493992,
+    "misleading_description": 0.00046060335763739634,
+    "missing_or_late": 0.0003186996862333162,
+    "other_or_unclear": 0.003942314572487227,
+    "repeated_items": 0.00013921152474691387,
+    "value_for_money": 0.0009621612170697858
+   },
+   "confidence": 0.9776531855614908,
+   "choice": "health_or_safety"
+  },
+  "item3": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.00147254674364418,
+    "damaged_or_dead": 0.001634989281208689,
+    "health_or_safety": 0.0032604887533364303,
+    "item_quality_or_selection": 0.7858524089754477,
+    "misleading_description": 0.017721671276316683,
+    "missing_or_late": 0.006865074469863471,
+    "other_or_unclear": 0.11401217136594968,
+    "repeated_items": 0.005586644552413014,
+    "value_for_money": 0.06359400458182014
+   },
+   "confidence": 0.7590839600973787,
+   "choice": "item_quality_or_selection"
+  },
+  "item4": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.001034069310303292,
+    "damaged_or_dead": 0.0006547031750391006,
+    "health_or_safety": 0.0007121281582658801,
+    "item_quality_or_selection": 0.006518314623989592,
+    "misleading_description": 0.003211927585624602,
+    "missing_or_late": 0.0011139234265564032,
+    "other_or_unclear": 0.013405079292240942,
+    "repeated_items": 0.0015002005819401436,
+    "value_for_money": 0.97184965384604
+   },
+   "confidence": 0.9683308605767952,
+   "choice": "value_for_money"
+  },
+  "item5": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.002391779463376294,
+    "damaged_or_dead": 0.0029671853389067323,
+    "health_or_safety": 0.0031017466362957317,
+    "item_quality_or_selection": 0.7733411958538853,
+    "misleading_description": 0.04652715584924101,
+    "missing_or_late": 0.009696865111583745,
+    "other_or_unclear": 0.08673272329324908,
+    "repeated_items": 0.007423253496691541,
+    "value_for_money": 0.06781809495677057
+   },
+   "confidence": 0.7450088453356211,
+   "choice": "item_quality_or_selection"
+  },
+  "item6": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.014697852728159908,
+    "damaged_or_dead": 0.0171912018015446,
+    "health_or_safety": 0.00791467867180343,
+    "item_quality_or_selection": 0.04328764559815284,
+    "misleading_description": 0.371452342590317,
+    "missing_or_late": 0.02528030101287976,
+    "other_or_unclear": 0.1223136145992926,
+    "repeated_items": 0.014070230783036878,
+    "value_for_money": 0.3837921322148129
+   },
+   "confidence": 0.3067661487416645,
+   "choice": "value_for_money"
+  },
+  "item7": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.003374484985757442,
+    "damaged_or_dead": 0.008378000846253258,
+    "health_or_safety": 0.026135016037471773,
+    "item_quality_or_selection": 0.489638487133487,
+    "misleading_description": 0.08256080430471018,
+    "missing_or_late": 0.015484750360845826,
+    "other_or_unclear": 0.15347589400415296,
+    "repeated_items": 0.022196751463087496,
+    "value_for_money": 0.19875581086423413
+   },
+   "confidence": 0.4258432980251729,
+   "choice": "item_quality_or_selection"
+  },
+  "item8": {
+   "type": "choice",
+   "probabilities": {
+    "billing_or_cancellation": 0.005038340454267863,
+    "damaged_or_dead": 0.003740386509188315,
+    "health_or_safety": 0.017885616505220144,
+    "item_quality_or_selection": 0.022608244082576983,
+    "misleading_description": 0.17916252166364016,
+    "missing_or_late": 0.020140315912303832,
+    "other_or_unclear": 0.12544137110686138,
+    "repeated_items": 0.02862270380659509,
+    "value_for_money": 0.5973604999593461
+   },
+   "confidence": 0.5470305624542644,
+   "choice": "value_for_money"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+# review text and user_id: never commit
+data/raw/*
+!data/raw/.gitkeep
+outputs/low_reviews_all.csv
+outputs/sample_500.*
+outputs/discovery_60.json
+outputs/keyword_vs_ai_disagreements.csv
+outputs/manual_check_*.xlsx
+# built files
+dist/
+__pycache__/
+.DS_Store
+~$*

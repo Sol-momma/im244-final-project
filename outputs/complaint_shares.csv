@@ -1,0 +1,11 @@
+label,count,pct,ci_low,ci_high,est_all_low_reviews
+value_for_money,167,33.4,29.4,37.6,1358
+item_quality_or_selection,115,23.0,19.5,26.9,935
+other_or_unclear,72,14.4,11.6,17.7,586
+misleading_description,59,11.8,9.3,14.9,480
+damaged_or_dead,33,6.6,4.7,9.1,268
+missing_or_late,23,4.6,3.1,6.8,187
+billing_or_cancellation,11,2.2,1.2,3.9,89
+health_or_safety,9,1.8,0.9,3.4,73
+repeated_items,7,1.4,0.7,2.9,57
+customer_service,4,0.8,0.3,2.0,33

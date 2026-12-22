@@ -1,0 +1,14 @@
+{
+ "criteria": {
+  "value_for_money": "Main complaint is price or value: not worth the money, too expensive, too few or too small items for the price.",
+  "item_quality_or_selection": "Main complaint is the items themselves: cheap or poor quality, disliked, useless, irrelevant, poorly chosen for the person or pet, boring selection.",
+  "damaged_or_dead": "Items arrived broken, damaged, crushed, leaking, dead (plants) or expired.",
+  "missing_or_late": "Box or items missing, never delivered, skipped, or arrived very late.",
+  "billing_or_cancellation": "Charged unexpectedly, charged after cancelling, auto-renewal, hard to cancel, refund or return refused, forced long commitment.",
+  "misleading_description": "Product was not as advertised or described (wrong size, different contents than promised, misleading listing).",
+  "repeated_items": "Received the same or very similar items again across boxes.",
+  "health_or_safety": "Allergic reaction, skin breakout, illness, unsafe or unhealthy items.",
+  "other_or_unclear": "No clear complaint reason, or a reason not covered above."
+ },
+ "instruction_template": "This is a 1- or 2-star Amazon customer review of a subscription box, in `itemN` (title and text). Pick the ONE main reason the customer is unhappy. If the review names a specific problem (damage, missing items, billing) and also says 'not worth it', pick the specific problem."
+}

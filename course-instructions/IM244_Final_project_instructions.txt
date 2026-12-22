@@ -1,0 +1,93 @@
+                          Final Project Instructions
+                    IM244C Business Applications of GenAI
+                 Submission Deadline: December 23, 2026, 23:59
+
+This is a submission-only project. Your report, together with your data and AI
+files, is all that is marked. You may work alone or in a team.
+If you are submitting as a team, one student can upload the report and mention the
+student IDs of all students in the team. (Maximum students in a team: 5)
+
+What to submit
+One zip folder per student or team, containing:
+    Project report: your report in pdf format, at most 10 pages not counting any
+   appendix. A team submits one report. Page 1 shows the project title and the
+   name and student ID of every member.
+    Data: the data file, or a link to where you got it.
+    AI files: everything that shows how you used AI. See below.
+AI files mean:
+   • Your chats. Export or share the conversations you used. Every tool has a
+       share or export option.
+   • Your prompts. A simple list of the prompts that mattered, in order. Prompts
+       in Chinese or English are both fine.
+   • Any instruction or setup files. Custom instructions you gave the tool, or
+       files an AI coding agent created or reads (for example CLAUDE.md,
+       AGENTS.md, cursorrules, copilot-instructions.md).
+   • Anything the AI generated that you used, such as scripts or plans.
+
+What the report must contain
+  • Cover. Project title, course name, and the name and student ID of every
+     member.
+  • Business problem. Which business, what decision or question you are
+     helping with, and why it matters.
+  • Data. Where it came from, how big it is, what you cleaned, and what it
+     cannot tell you.
+  • How you used AI. Which tools you used, for which steps, and your
+     workflow (including prompts and instructions) from data to answer.
+  • Results. Your main findings, with numbers and charts or tables. Every
+     number must come from your data.
+  • Checking the AI. How you checked the AI output, what it got wrong or
+     missed, and what you changed.
+   • Recommendations. What the business should do, based on your results.
+   • Risks and limits. Privacy, bias, wrong answers (hallucination), and what
+     you would not trust the AI to do.
+   • Who did what (teams only). The part each member did, by student ID.
+   • AI use statement. The tools you used, and the list of files in your AI folder.
+
+Rules for using AI
+  • AI is allowed in the final project. You do not need to hide it.
+  • You must understand what you submit. Be ready to explain any line of code
+      or any result.
+  • Check what the AI gives you. Run the code. Check the numbers.
+  • Do not submit another student's or another team's work as your own.
+  • Do not report results your code did not produce.
+  • Do not leave out the AI files. Using AI without submitting the files counts as
+      academic misconduct.
+Grading rubric
+
+Criterion              Points Full marks                              Loses marks
+Business problem        10    A clear business question and           Vague goal. Data source or
+and data                      decision. Data source, size and         cleaning missing. No limits
+                              cleaning are described. The limits      given.
+                              of the data are named.
+Analysis and results    25    The analysis fits the question.         Numbers that do not match the
+                              Numbers match the data. Charts          data. Charts with no
+                              and tables are labelled, and each       explanation. Findings that list
+                              finding says what it means for the      numbers but no meaning.
+                              business.
+Checking the AI         20    Shows how outputs were checked          "We checked it" with no
+                              (recalculated, compared with the        evidence. AI answers used as
+                              data, asked again). Names specific      given. Prompts and checks that
+                              AI errors and how they were fixed.      the AI files do not show.
+Recommendations         15    Clear actions for the business that     Generic advice. Actions not
+                              follow from the results, with           linked to the findings.
+                              priority and expected benefit.
+Risks and limits        10    Real risks for this project (privacy,   A general list of AI risks that is
+                              bias, wrong answers) and what was       not tied to this project.
+                              done about them. Says what the AI
+                              should not be trusted with.
+AI files and honesty    10    Chats, prompts, setup files and         Missing or partial files. Report
+                              generated items are all included        describes work the files do not
+                              and match what the report says.         show.
+                              Teams show who did what.
+Writing and layout      10    All parts present, in order, within     Missing parts. Over the page
+                              the page limit. Readable. Every         limit. Unreadable charts.
+                              member name and student ID on           Student IDs missing.
+                              page 1.
+Total                   100
+
+
+  • A result that cannot be traced to your data or your AI files gets no marks,
+    even if it looks correct.
+  • Missing AI files are not only a lower mark. As stated above, using AI
+    without submitting the files counts as academic misconduct.
+

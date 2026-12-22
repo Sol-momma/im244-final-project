@@ -1,0 +1,185 @@
+{
+ "total_reviews": 16205,
+ "rating_counts": {
+  "1": 2576,
+  "2": 1491,
+  "3": 1751,
+  "4": 1663,
+  "5": 8724
+ },
+ "low_reviews": 4067,
+ "low_share_pct": 25.1,
+ "date_min": "2017-01-24",
+ "date_max": "2023-08-30",
+ "low_vader_positive": 1875,
+ "low_vader_positive_pct": 46.1,
+ "low_mentions_cancel_pct": 22.1,
+ "high_mentions_cancel_pct": 3.2,
+ "by_year": {
+  "2017": {
+   "n": 730,
+   "low_pct": 16.6
+  },
+  "2018": {
+   "n": 1946,
+   "low_pct": 29.1
+  },
+  "2019": {
+   "n": 3088,
+   "low_pct": 20.9
+  },
+  "2020": {
+   "n": 4244,
+   "low_pct": 24.3
+  },
+  "2021": {
+   "n": 3672,
+   "low_pct": 28.2
+  },
+  "2022": {
+   "n": 2061,
+   "low_pct": 26.4
+  },
+  "2023": {
+   "n": 464,
+   "low_pct": 26.7
+  }
+ },
+ "recheck_asked": 41,
+ "recheck_relabelled": 17,
+ "raw_v3_shares": {
+  "value_for_money": 34.6,
+  "item_quality_or_selection": 23.6,
+  "other_or_unclear": 15.0,
+  "misleading_description": 12.4,
+  "damaged_or_dead": 5.4,
+  "missing_or_late": 2.4,
+  "billing_or_cancellation": 2.2,
+  "health_or_safety": 1.8,
+  "repeated_items": 1.6,
+  "customer_service": 1.0
+ },
+ "sample_n": 500,
+ "complaint_shares": [
+  {
+   "label": "value_for_money",
+   "count": 167,
+   "pct": 33.4,
+   "ci_low": 29.4,
+   "ci_high": 37.6,
+   "est_all_low_reviews": 1358
+  },
+  {
+   "label": "item_quality_or_selection",
+   "count": 115,
+   "pct": 23.0,
+   "ci_low": 19.5,
+   "ci_high": 26.9,
+   "est_all_low_reviews": 935
+  },
+  {
+   "label": "other_or_unclear",
+   "count": 72,
+   "pct": 14.4,
+   "ci_low": 11.6,
+   "ci_high": 17.7,
+   "est_all_low_reviews": 586
+  },
+  {
+   "label": "misleading_description",
+   "count": 59,
+   "pct": 11.8,
+   "ci_low": 9.3,
+   "ci_high": 14.9,
+   "est_all_low_reviews": 480
+  },
+  {
+   "label": "damaged_or_dead",
+   "count": 33,
+   "pct": 6.6,
+   "ci_low": 4.7,
+   "ci_high": 9.1,
+   "est_all_low_reviews": 268
+  },
+  {
+   "label": "missing_or_late",
+   "count": 23,
+   "pct": 4.6,
+   "ci_low": 3.1,
+   "ci_high": 6.8,
+   "est_all_low_reviews": 187
+  },
+  {
+   "label": "billing_or_cancellation",
+   "count": 11,
+   "pct": 2.2,
+   "ci_low": 1.2,
+   "ci_high": 3.9,
+   "est_all_low_reviews": 89
+  },
+  {
+   "label": "health_or_safety",
+   "count": 9,
+   "pct": 1.8,
+   "ci_low": 0.9,
+   "ci_high": 3.4,
+   "est_all_low_reviews": 73
+  },
+  {
+   "label": "repeated_items",
+   "count": 7,
+   "pct": 1.4,
+   "ci_low": 0.7,
+   "ci_high": 2.9,
+   "est_all_low_reviews": 57
+  },
+  {
+   "label": "customer_service",
+   "count": 4,
+   "pct": 0.8,
+   "ci_low": 0.3,
+   "ci_high": 2.0,
+   "est_all_low_reviews": 33
+  }
+ ],
+ "conf_below_05": 168,
+ "conf_median": 0.64,
+ "conf_below_05_by_label": {
+  "other_or_unclear": 55,
+  "item_quality_or_selection": 31,
+  "value_for_money": 31,
+  "misleading_description": 14,
+  "damaged_or_dead": 12,
+  "missing_or_late": 10,
+  "customer_service": 4,
+  "health_or_safety": 4,
+  "repeated_items": 4,
+  "billing_or_cancellation": 3
+ },
+ "v1_v3_agree": 78,
+ "v1_v3_n": 100,
+ "v1_v3_changes": {
+  "item_quality_or_selection -> other_or_unclear": 8,
+  "damaged_or_dead -> other_or_unclear": 2,
+  "item_quality_or_selection -> misleading_description": 2,
+  "value_for_money -> other_or_unclear": 2,
+  "billing_or_cancellation -> other_or_unclear": 1,
+  "item_quality_or_selection -> customer_service": 1,
+  "item_quality_or_selection -> repeated_items": 1,
+  "item_quality_or_selection -> value_for_money": 1,
+  "misleading_description -> item_quality_or_selection": 1,
+  "misleading_description -> other_or_unclear": 1,
+  "value_for_money -> health_or_safety": 1,
+  "value_for_money -> misleading_description": 1
+ },
+ "kw_damaged_or_dead_hits": 26,
+ "kw_damaged_or_dead_ai_agrees": 19,
+ "kw_damaged_or_dead_ai_agrees_before_fix": 13,
+ "kw_billing_or_cancellation_hits": 131,
+ "kw_billing_or_cancellation_ai_agrees": 11,
+ "kw_billing_or_cancellation_ai_agrees_before_fix": 11,
+ "kw_missing_or_late_hits": 32,
+ "kw_missing_or_late_ai_agrees": 15,
+ "kw_missing_or_late_ai_agrees_before_fix": 4,
+ "kw_disagreements": 144
+}

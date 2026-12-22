@@ -1,0 +1,96 @@
+                         IM244C Business Applicatiosn of Gen AI
+                       Final Report: Guidelines and Grading Rubric
+Everyone, individual (個人) or team (小組), needs to submit a written report (書面報告).
+
+A team submits one report and all members receive the same grade. The cover page must list
+every member's name and student ID (學號); a student whose ID is missing receives no grade.
+
+Report structure
+Use these sections in order. Main body: 8–15 pages.
+Section                     What to include
+Cover page (封面)             Title, course, date, Individual or Team, every author's student ID
+
+Executive summary (執        Problem, main finding with its number, top recommendation (½
+行摘要)                        page)
+
+1. Business problem (商      Company or industry, the decision to make, your question
+業問題)
+
+2. Data (資料)                Source link, period, size, columns used, cleaning (資料清理)
+
+3. GenAI workflow (工        Tools and why; workflow steps; 2–3 key prompts (提示詞) and
+作流程)                        how you improved them
+
+4. Analysis and findings    Findings with numbers, charts and business meaning
+(分析與發現)
+
+5. Verification (驗證)        How you checked AI output; at least one AI error or hallucination
+                            (幻覺) you found
+
+6. Recommendations (建       2–4 actions linked to findings, with cost, expected benefit (ROI,
+議)                          投資報酬率) and KPI (關鍵績效指標)
+
+7. Risks and responsible    Privacy, bias and hallucination risks in your workflow, and how
+AI (負責任 AI)                 to control them
+
+8. Conclusion (結論)          Next steps, then the AI disclosure statement
+
+References (參考文獻)           APA style
+
+Appendix A: AI use log      Tool, prompt, result, AI chat history, artefacts, prompt, etc.
+Appendix B:                 Each member's ID, and tasks performed in the project
+Contribution (teams)
+Format and submission
+Times New Roman 12 pt, PDF or Word.
+File name: IM244C_FinalReport (including project, and AI files appended at the end). One
+upload per team.
+
+AI use rules
+AI tools are allowed. Log your AI use (Appendix A), check every number, write the analysis in
+your own words, and cite original sources (AI is not a source). End the conclusion with: "I/We
+used [tools] for [tasks]. All figures were checked against [source]. The analysis and
+recommendations are my/our own."
+
+Grading rubric (100 marks)
+Criterion         Mark     Excellent (90–100%)     Good (75–     Developing     Beginning
+                  s                                89%)          (60–74%)       (below 60%)
+Business          10       Specific decision and   Clear but     Broad          No clear
+problem (商業                focused question        less specific topic, no      problem
+問題)                                                              decision
+
+Data and    15             Data traceable;         Clear,        Incomplete     Data not
+GenAI                      workflow and prompt     reasons                      traceable, no
+workflow (資                improvements            brief                        prompts
+料與工作流程)                    explained
+
+Analysis and      20       Numbers, charts and     Correct but   Mostly         Few findings
+insights (分析               business meaning;       sometimes     description    or copied AI
+與洞察)                       explains why            shallow                      output
+
+Verification      15       Key numbers             Most          Unclear        No checking;
+(驗證)                       checked; AI error       numbers       what was       wrong or
+                           found and fixed         checked       checked        invented
+                                                                                numbers
+Recommendat       15       Linked to findings,     Some          General        None, or not
+ions (建議)                  with cost, ROI and      details       advice         supported
+                           KPI                     missing
+Risks and         10       Project-specific risks  Partly        General list   Missing
+responsible AI             with practical controls generic       of AI risks
+(負責任 AI)
+
+Writing and       10       Clear, own voice,       A few         Hard to        Disorganized
+visuals (寫作                labelled charts         unclear       follow         or unedited
+Criterion        Mark     Excellent (90–100%)     Good (75–     Developing   Beginning
+                 s                                89%)          (60–74%)     (below 60%)
+與圖表)                                              parts                      AI text
+
+AI log and       5        Complete log,           Small gaps    Partial      Missing
+references (AI            disclosure, APA
+紀錄與參考文
+獻)
+
+
+Deductions
+   •   Report written mainly by AI: up to 15 marks
+   •   Invented or unchecked numbers, facts or references: up to 10 marks
+
