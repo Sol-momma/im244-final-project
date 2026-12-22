@@ -1,0 +1,317 @@
+{
+ "population": {
+  "Other five": 2201,
+  "United": 681
+ },
+ "sample": {
+  "Other five": 300,
+  "United": 300
+ },
+ "all_six_weighted": {
+  "phone_unreachable": {
+   "pct": 39.3,
+   "ci_low": 34.9,
+   "ci_high": 43.7
+  },
+  "no_reply_online": {
+   "pct": 6.4,
+   "ci_low": 4.4,
+   "ci_high": 8.5
+  },
+  "problem_not_solved": {
+   "pct": 10.2,
+   "ci_low": 7.5,
+   "ci_high": 12.9
+  },
+  "rude_staff": {
+   "pct": 5.1,
+   "ci_low": 3.2,
+   "ci_high": 7.0
+  },
+  "missing_or_wrong_information": {
+   "pct": 7.9,
+   "ci_low": 5.5,
+   "ci_high": 10.4
+  },
+  "left_without_help_in_disruption": {
+   "pct": 4.6,
+   "ci_low": 2.7,
+   "ci_high": 6.4
+  },
+  "money_or_rules": {
+   "pct": 7.5,
+   "ci_low": 5.2,
+   "ci_high": 9.8
+  },
+  "website_or_app": {
+   "pct": 4.3,
+   "ci_low": 2.5,
+   "ci_high": 6.2
+  },
+  "unclear": {
+   "pct": 14.7,
+   "ci_low": 11.8,
+   "ci_high": 17.6
+  }
+ },
+ "groups": {
+  "Other five": {
+   "phone_unreachable": {
+    "count": 144,
+    "n": 300,
+    "pct": 48.0,
+    "ci_low": 42.4,
+    "ci_high": 53.6
+   },
+   "no_reply_online": {
+    "count": 15,
+    "n": 300,
+    "pct": 5.0,
+    "ci_low": 3.1,
+    "ci_high": 8.1
+   },
+   "problem_not_solved": {
+    "count": 28,
+    "n": 300,
+    "pct": 9.3,
+    "ci_low": 6.5,
+    "ci_high": 13.2
+   },
+   "rude_staff": {
+    "count": 13,
+    "n": 300,
+    "pct": 4.3,
+    "ci_low": 2.5,
+    "ci_high": 7.3
+   },
+   "missing_or_wrong_information": {
+    "count": 25,
+    "n": 300,
+    "pct": 8.3,
+    "ci_low": 5.7,
+    "ci_high": 12.0
+   },
+   "left_without_help_in_disruption": {
+    "count": 12,
+    "n": 300,
+    "pct": 4.0,
+    "ci_low": 2.3,
+    "ci_high": 6.9
+   },
+   "money_or_rules": {
+    "count": 19,
+    "n": 300,
+    "pct": 6.3,
+    "ci_low": 4.1,
+    "ci_high": 9.7
+   },
+   "website_or_app": {
+    "count": 13,
+    "n": 300,
+    "pct": 4.3,
+    "ci_low": 2.5,
+    "ci_high": 7.3
+   },
+   "unclear": {
+    "count": 31,
+    "n": 300,
+    "pct": 10.3,
+    "ci_low": 7.4,
+    "ci_high": 14.3
+   }
+  },
+  "United": {
+   "phone_unreachable": {
+    "count": 33,
+    "n": 300,
+    "pct": 11.0,
+    "ci_low": 7.9,
+    "ci_high": 15.0
+   },
+   "no_reply_online": {
+    "count": 33,
+    "n": 300,
+    "pct": 11.0,
+    "ci_low": 7.9,
+    "ci_high": 15.0
+   },
+   "problem_not_solved": {
+    "count": 39,
+    "n": 300,
+    "pct": 13.0,
+    "ci_low": 9.7,
+    "ci_high": 17.3
+   },
+   "rude_staff": {
+    "count": 23,
+    "n": 300,
+    "pct": 7.7,
+    "ci_low": 5.2,
+    "ci_high": 11.2
+   },
+   "missing_or_wrong_information": {
+    "count": 20,
+    "n": 300,
+    "pct": 6.7,
+    "ci_low": 4.4,
+    "ci_high": 10.1
+   },
+   "left_without_help_in_disruption": {
+    "count": 19,
+    "n": 300,
+    "pct": 6.3,
+    "ci_low": 4.1,
+    "ci_high": 9.7
+   },
+   "money_or_rules": {
+    "count": 34,
+    "n": 300,
+    "pct": 11.3,
+    "ci_low": 8.2,
+    "ci_high": 15.4
+   },
+   "website_or_app": {
+    "count": 13,
+    "n": 300,
+    "pct": 4.3,
+    "ci_low": 2.5,
+    "ci_high": 7.3
+   },
+   "unclear": {
+    "count": 86,
+    "n": 300,
+    "pct": 28.7,
+    "ci_low": 23.8,
+    "ci_high": 34.0
+   }
+  }
+ },
+ "by_airline": {
+  "United": {
+   "n": 300,
+   "phone_unreachable": {
+    "count": 33,
+    "n": 300,
+    "pct": 11.0,
+    "ci_low": 7.9,
+    "ci_high": 15.0
+   }
+  },
+  "US Airways": {
+   "n": 115,
+   "phone_unreachable": {
+    "count": 67,
+    "n": 115,
+    "pct": 58.3,
+    "ci_low": 49.1,
+    "ci_high": 66.9
+   }
+  },
+  "American": {
+   "n": 100,
+   "phone_unreachable": {
+    "count": 47,
+    "n": 100,
+    "pct": 47.0,
+    "ci_low": 37.5,
+    "ci_high": 56.7
+   }
+  },
+  "Southwest": {
+   "n": 51,
+   "phone_unreachable": {
+    "count": 25,
+    "n": 51,
+    "pct": 49.0,
+    "ci_low": 35.9,
+    "ci_high": 62.3
+   }
+  },
+  "Delta": {
+   "n": 27,
+   "phone_unreachable": {
+    "count": 4,
+    "n": 27,
+    "pct": 14.8,
+    "ci_low": 5.9,
+    "ci_high": 32.5
+   }
+  },
+  "Virgin America": {
+   "n": 7,
+   "phone_unreachable": {
+    "count": 1,
+    "n": 7,
+    "pct": 14.3,
+    "ci_low": 2.6,
+    "ci_high": 51.3
+   }
+  }
+ },
+ "phone_words_all_service_tweets": {
+  "United": {
+   "count": 125,
+   "n": 681,
+   "pct": 18.4,
+   "ci_low": 15.6,
+   "ci_high": 21.4
+  },
+  "US Airways": {
+   "count": 400,
+   "n": 811,
+   "pct": 49.3,
+   "ci_low": 45.9,
+   "ci_high": 52.8
+  },
+  "American": {
+   "count": 317,
+   "n": 741,
+   "pct": 42.8,
+   "ci_low": 39.3,
+   "ci_high": 46.4
+  },
+  "Southwest": {
+   "count": 194,
+   "n": 391,
+   "pct": 49.6,
+   "ci_low": 44.7,
+   "ci_high": 54.6
+  },
+  "Delta": {
+   "count": 47,
+   "n": 199,
+   "pct": 23.6,
+   "ci_low": 18.3,
+   "ci_high": 30.0
+  },
+  "Virgin America": {
+   "count": 13,
+   "n": 60,
+   "pct": 21.7,
+   "ci_low": 13.1,
+   "ci_high": 33.6
+  }
+ },
+ "read_twice": {
+  "n": 120,
+  "same": {
+   "count": 113,
+   "n": 120,
+   "pct": 94.2,
+   "ci_low": 88.4,
+   "ci_high": 97.1
+  },
+  "kappa": 0.931,
+  "phone_same": {
+   "first": 28,
+   "second": 29,
+   "both": 28
+  }
+ },
+ "phone_word_check": {
+  "has_phone_word": 192,
+  "labelled_phone": 177,
+  "both": 142,
+  "labelled_phone_without_word": 35
+ }
+}

@@ -8,3 +8,7 @@ Twitter US Airline Sentiment (Crowdflower / Figure Eight): tweets sent to US air
 - Get it with `python3 scripts/01_get_data.py`. It is saved as `data/raw/Tweets.csv`.
 
 The file has tweet text, account names and locations, so it is not in git. `data/private/` holds the samples with text and is not in git either.
+
+Problems we found in the file: 155 repeated tweet IDs, 2,218 of the 2,222 "Delta" tweets name JetBlue, and "late" and "cancel" were replaced by "Late Flight" and "Cancelled Flight" inside the text. `scripts/common.py` handles the first and the last.
+
+Licence: CC BY-NC-SA 4.0. You may share the data for non-commercial use if you credit Figure Eight (Crowdflower), link to the page above, and use the same licence for changed versions.
