@@ -3,7 +3,7 @@ Run: python3 scripts/01_prepare.py  (from the repository root)"""
 import pandas as pd, json, os
 RAW = os.environ.get("IM244_RAW", "data/raw/IM244 amazon 16205 reviews.xlsx")
 os.makedirs("outputs", exist_ok=True)
-d = pd.read_excel(RAW, sheet_name="Reviews")
+d = pd.read_excel(RAW, sheet_name="Reviews", keep_default_na=False)  # "None", "n/a", "NA" are real review text
 print("rows, cols:", d.shape)
 d["text"] = d["text"].fillna("").astype(str)
 d["title"] = d["title"].fillna("").astype(str)

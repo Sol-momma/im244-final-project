@@ -93,6 +93,7 @@ for r in fp.runs: r.font.size = Pt(10); r.font.name = "Times New Roman"
 
 import json
 N = json.load(open("outputs/key_numbers.json"))
+C = json.load(open("outputs/source_check.json"))
 F = "outputs/figures/"
 from docx.shared import Inches
 def fig(path, cap, w=5.8):
@@ -127,19 +128,20 @@ box(f"Top recommendation: Value for money is the most common complaint ({V} of {
 
 h1("1. Business Problem")
 para("Business: sellers of subscription boxes on Amazon (beauty, pet, snack, collectible and plant boxes). Decision: which one service problem to fix first with a limited budget. Question: what is the main reason given in 1-2 star reviews, and how often does each reason appear?")
+para(f"We used the same file as Assignment 1 (Conversational Analytics), but this project does not classify sentiment. It starts from the {N['low_reviews']:,} low-rated reviews, estimates the reasons for the complaints from a random sample of {N['sample_n']}, and uses them to decide what the company should fix first.")
 box("Why this matters to the business (2-3 sentences): ________ [要記入: 班の言葉で]")
 
 h1("2. Data")
 table([
  ["Item","Description"],
- ["Source","Course portal, IM244 Assignment 1 'Conversational Analytics' zip: IM244 amazon 16205 reviews.xlsx (sheet Reviews). Original source: [要確認: likely the Amazon Reviews 2023 'Subscription Boxes' category (McAuley Lab); confirm before citing]"],
+ ["Source",f"Course portal, IM244 Assignment 1 'Conversational Analytics' zip: IM244 amazon 16205 reviews.xlsx (sheet Reviews). Original source: Amazon Reviews 2023, category Subscription_Boxes (Hou et al., 2024; https://amazon-reviews-2023.github.io/). A script compared the two files: all {C['course_rows_found_in_public']:,} rows are in the public file of {C['public_rows']:,} reviews. The other {C['public_rows_not_in_course']} have no text (outputs/source_check.json)."],
  ["Period", f"{N['date_min']} to {N['date_max']}"],
  ["Size", f"{N['total_reviews']:,} reviews, 13 columns (review_id, rating, title, text, date, helpful_vote, verified_purchase, asin, parent_asin, user_id, vader_compound, vader_label, mentions_cancel)"],
  ["Ratings", ", ".join(f"{k} star: {v:,}" for k, v in N["rating_counts"].items())],
  ["Used", f"{N['low_reviews']:,} reviews with 1-2 stars (all have text). Columns: rating, title, text, date, vader_label, mentions_cancel"],
- ["Cleaning", "3 reviews have empty text (none in the 1-2 star group). The labelling model was given only the title and text, not user_id. 236 reviews repeat an earlier review's exact title and text; they were kept (none are in the 500-review sample). Text cut at 1,500 characters for the AI (5 sampled reviews were longer)."],
+ ["Cleaning", "No review has empty text (three say only 'None', 'n/a' or 'NA'). The labelling model was given only the title and text, not user_id. 236 reviews repeat an earlier review's exact title and text; they were kept (none are in the 500-review sample). Text cut at 1,500 characters for the AI (5 sampled reviews were longer)."],
  ["Sample", f"60 random reviews (seed 7) to design the labels, kept out of the count; then {N['sample_n']} random 1-2 star reviews (seed 2026) for labelling; the first 100 of them form the manual-check set."],
- ["Limits","Amazon reviewers only; one main reason per review; no sales or churn data, so the share of complaints is not the share of lost revenue; the sample gives about plus or minus 4 percentage points for the biggest label; the 236 repeated reviews are still counted in the totals for all 16,205 reviews."],
+ ["Limits","Amazon reviewers only; one main reason per review; no sales or churn data, so the share of complaints is not the share of lost revenue; the sample gives about plus or minus 4 percentage points for the biggest label; the 236 repeated reviews are still counted in the totals for all 16,205 reviews; the dataset has no formal licence."],
 ], widths=[3,13])
 fig(F+"fig2_ratings.png", f"Figure 1. Star ratings of all {N['total_reviews']:,} reviews. {N['low_reviews']:,} ({N['low_share_pct']}%) have 1 or 2 stars.", 4.6)
 
@@ -186,7 +188,7 @@ table([
  ["Model confidence", f"{N['conf_below_05']} of {N['sample_n']} labels below 0.5 (median {N['conf_median']}); the largest group was other_or_unclear ({N['conf_below_05_by_label'].get('other_or_unclear',0)})", "raw_outputs/main_v3_sample500.json"],
  ["VADER (older sentiment model in the file)", f"Called {N['low_vader_positive']:,} of {N['low_reviews']:,} 1-2 star reviews ({N['low_vader_positive_pct']}%) 'positive'", "data column vader_label"],
  ["Recalculation", "Scripts 01 and 02 were rerun on the original file by Claude Code on 2026-12-22. Every value in key_numbers.json was the same.", "outputs/key_numbers.json"],
-], widths=[4.3,8.2,3.5], size=10)
+], widths=[4.0,7.4,4.6], size=10)
 h2("AI errors found and what was changed")
 table([
  ["Review","What the AI said","What the review says","Fix"],
@@ -196,7 +198,7 @@ table([
  ["15414","value_for_money, conf 0.97","'Missing pieces, couldn't even complete the project'","Second question p=0.97: relabelled missing_or_late"],
  ["11998","repeated_items","'sends me dead flowers' (second time)","Second question also missed it (p=0.18): still wrong; it is in the 100-review check"],
  ["2704 (keyword)","value_for_money","'cheaply made and easily broken' (broke in use)","Keyword rule was wrong here; AI label kept"],
-], widths=[2.2,3.6,6.4,3.8], size=10)
+], widths=[2.0,4.2,5.4,4.4], size=10)
 para(f"Fix applied: for the 41 cases where the keyword rule and the AI disagreed, the model was asked a yes/no question (41 questions about 40 different reviews, because one review was flagged by two rules); if p >= 0.7 the specific label replaced the first one ({N['recheck_relabelled']} labels changed). The AI errors above were found by the AI assistant reading the flagged reviews, not by a person.")
 box("Manual check: the sheets had the original review and a Japanese translation made by Claude, and did not show the AI labels. We labelled ____ of 100 reviews ourselves (1121765: ____, 1123565: ____, 1121762: ____, 1131663: ____). Agreement with the AI: ____% (95% interval ____ to ____%; scripts/04_score_manual_check.py). The AI was most often wrong about ________. [要記入: outputs/human_check_summary.json の数字と、実際に記入した人の件数を書く。していなければ「していない」と書く] If fewer than 100: The sheets were filled from the top, in review_id order within each group of 25, so the labelled part may not represent all 100 reviews. [要記入: 100件そろったら、この1文を消す]")
 
@@ -209,6 +211,7 @@ h1("7. Risks and Limits")
 table([
  ["Risk","In this project","Control"],
  ["Privacy","Reviews include user_id","The labelling model was given only titles and text; the raw file and full review text are kept out of git"],
+ ["Data rights","The dataset has no formal licence; its maintainers say it was shared primarily for research (McAuley-Lab, 2024)","Used only for this course; the raw file is not in git"],
  ["Bias","Only people who write Amazon reviews; long angry reviews may differ","Random sample; report intervals; do not read shares as revenue loss"],
  ["Wrong answers","Model ignored explicit rules and was sometimes confident and wrong (15414, conf 0.97)","Keyword cross-check and second question; 100-review human check: [要記入: done or not done]"],
 ], widths=[2.8,6.6,6.6], size=10)
@@ -225,10 +228,11 @@ h1("8. Conclusion")
 box(f"Our one-sentence conclusion: The most common complaint is value for money ({V} of {N['sample_n']} sampled 1-2 star reviews, labelled by AI), so the seller should make the contents of the box worth the price. {AGREE}")
 box("Next steps: ________ [要記入: 班の言葉で]")
 box("Reflection (2-3 sentences): What surprised us about the AI was ________. Next time we would ________. [要記入: 班の言葉で]")
-para("AI folder: prompts.md, chat_log.md, claude_code_work_record.md, config/ (criteria_v1, v2, v3_final, AGENTS.md), raw_outputs/ (pilot, main, check100, recheck), generated_code/classify_cells.ts. Code: scripts/01-07. Data: data/raw/ in the zip, source in data/README.md.")
-para("AI use statement: We used the Grok Bot assistant and its decision model for label design, review labelling, code drafting and the first report draft, Claude Code for organising the files, adapting the scripts and draft to a team, rerunning the analysis, translating the 100 check reviews into Japanese and putting our answers into English, and Python for counting and charts. [要記入: add any AI tool a member used, or delete this note] All figures were checked against the review file and outputs/key_numbers.json. The analysis and recommendations are our own. [要確認: keep the last sentence only after the team has written Sections 4, 6 and 8]")
+para("AI folder: prompts.md, chat_log.md, claude_code_work_record.md, config/ (criteria_v1, v2, v3_final, AGENTS.md), raw_outputs/ (pilot, main, check100, recheck), generated_code/classify_cells.ts. Code: scripts/01-08. Data: data/raw/ in the zip, source in data/README.md.")
+para("AI use statement: We used the Grok Bot assistant and its decision model for label design, review labelling, code drafting and the first report draft, Claude Code for organising the files, adapting the scripts and draft to a team, rerunning the analysis, comparing the data with its public source, translating the 100 check reviews into Japanese and putting our answers into English, and Python for counting and charts. [要記入: add any AI tool a member used, or delete this note] All figures were checked against the review file and outputs/key_numbers.json. The analysis and recommendations are our own. [要確認: keep the last sentence only after the team has written Sections 4, 6 and 8]")
 h1("References")
-para("[要確認] Hou, Y., Li, J., He, Z., Yan, A., Chen, X., & McAuley, J. (2024). Bridging language and items for retrieval and recommendation. arXiv:2403.03952. (Amazon Reviews 2023; confirm this is the source of the course file.)")
+para("Hou, Y., Li, J., He, Z., Yan, A., Chen, X., & McAuley, J. (2024). Bridging language and items for retrieval and recommendation. arXiv:2403.03952. https://arxiv.org/abs/2403.03952 (Dataset: Amazon Reviews 2023, https://amazon-reviews-2023.github.io/)")
+para("McAuley-Lab. (2024, March 8). Dataset license? [Online forum post]. Hugging Face. https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1")
 para("Bhatt, P. C. (2026). IM244 final project instructions [Course handout]. Yuan Ze University.")
 
 doc.add_page_break()
@@ -239,7 +243,7 @@ table([["#","Step (tool)","Prompt / question","Output file"],
  ["3","Main labelling, 500 reviews (same model)","prompt v3","raw_outputs/main_v3_sample500.json"],
  ["4","v1 on 100 check reviews (same model)","prompt v1","raw_outputs/check100_v1.json"],
  ["5","Second question, 41 questions about 40 reviews (same model)","yes/no questions, prompts.md item 6","raw_outputs/recheck_yesno.json"],
- ["6","File organisation, rerun, translation of 100 reviews, English wording of our answers (Claude Code)","claude_code_work_record.md","outputs/translations_ja_100.json, scripts/03-07"]], widths=[0.8,4.5,6,4.7], size=10)
+ ["6","File organisation, rerun, data source check, translation of 100 reviews, English wording of our answers (Claude Code)","claude_code_work_record.md","outputs/translations_ja_100.json, outputs/source_check.json, scripts/03-08"]], widths=[0.8,4.5,6,4.7], size=10)
 para("Chat records: ai_files/chat_log.md (condensed log of the Grok Bot session) and ai_files/claude_code_work_record.md (summary of the Claude Code session). [要確認: 元のチャットを書き出して ai_files に入れたら、この文を直す]")
 h1("Appendix B: Contribution")
 para("See the table 'Who Did What' after Section 7.")

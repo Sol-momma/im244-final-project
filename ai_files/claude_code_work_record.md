@@ -15,6 +15,7 @@ Model: Claude Opus 5.6, in Claude Code. The requests came from So Momma through 
 6. Correct the errors in the draft to match the records, change "I" to "we", compare the report with both course documents, shorten the question list and make a PDF.
 7. Make a sheet with the other three members' 75 reviews for So Momma, and score partly filled sheets by the person who really filled them.
 8. Put the goal and each member's tasks at the top of both READMEs, and make the question list shorter.
+9. Confirm the data source, which another AI agent had found, and correct the documents. Add how this project differs from Assignment 1.
 
 ## What the AI did
 
@@ -25,6 +26,8 @@ Model: Claude Opus 5.6, in Claude Code. The requests came from So Momma through 
 - Translated the titles and texts of the 100 check reviews from English into Japanese (Claude Opus 5.6, written directly in the session, no separate prompt). No person has checked the translations. The sheets say so and tell members to decide by the original text. The translations are in outputs/translations_ja_100.json, which is kept out of git because it contains review text, and is added to the submission zip.
 - Translated So Momma's answer above into English and put it in the Executive Summary, the first row of Section 6 and Section 8. The opinion is So Momma's; the English wording and the figure 33.4% (from outputs/key_numbers.json) were added by the AI. The other three members had not confirmed it at that time. Cost, benefit and KPI were left blank.
 - Found errors in the first draft and corrected them (listed in README.md). Added the billing-word check, the rerun result, the v3 prompt text and a place for next steps. Moved three recommendation ideas written by Grok Bot from the report to ANSWERS_NEEDED.ja.md.
+- Downloaded the public Amazon Reviews 2023 file again and wrote 08 to compare it with the course file: all 16,205 rows match. This showed that the "3 empty reviews" in the first draft were a reading error in scripts 01 and 02, which was fixed; key_numbers.json did not change.
+- Added two sentences to Section 1 on the difference from Assignment 1. The AI had the title of Assignment 1 but not its instructions, so the sentences describe only this project.
 
 ## What the AI did not do
 

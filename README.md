@@ -69,7 +69,7 @@ From the teacher's two documents: [submission instructions (12/9)](course-instru
 
 | Criterion (instructions, 100 points) | Status | Evidence and what is left |
 |---|---|---|
-| Business problem and data (10) | Partly done | Question, size, cleaning and limits are written. "Why it matters" is blank. The original data source is not verified |
+| Business problem and data (10) | Partly done | Question, size, cleaning and limits are written. "Why it matters" is blank. The data source is confirmed ([source_check.json](outputs/source_check.json)) |
 | Analysis and results (25) | Partly done | Three charts and one table. A rerun matches [key_numbers.json](outputs/key_numbers.json). What the results mean for the seller is blank |
 | Checking the AI (20) | Partly done | Seven checks by scripts and AI, and six real cases (five AI errors, one error of the word rule) are written ([raw_outputs](ai_files/raw_outputs/)). The human check of 100 reviews is not done |
 | Recommendations (15) | Partly done | The first action is So Momma's proposal (make the contents worth the price); the other members have not confirmed it. Cost, benefit, KPI (the number that shows success) and further actions are blank |
@@ -99,6 +99,7 @@ Rules to keep:
 ## Limits
 
 - The data covers only people who wrote an Amazon review.
+- The dataset has no formal licence. Its maintainers say it was [shared primarily for research](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/discussions/1).
 - Each review gets only one reason.
 - There are no sales or cancellation figures, so the share of complaints is not the share of lost money.
 - 168 of the 500 AI labels had a confidence below 0.5.
@@ -111,7 +112,7 @@ Rules to keep:
 
 ## Data
 
-`IM244 amazon 16205 reviews.xlsx`, handed out with Assignment 1. It contains user IDs and review text, and its redistribution terms are unknown, so it is not in git. See [data/README.md](data/README.md) for where to put it. The report and AI records contain only short quotes as examples of errors.
+`IM244 amazon 16205 reviews.xlsx`, handed out with Assignment 1. Its original source is [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/), category Subscription_Boxes: all 16,205 rows are in the public file. The dataset has no formal licence, and it contains user IDs and review text, so it is not in git. See [data/README.md](data/README.md) for where to put it. The report and AI records contain only short quotes as examples of errors.
 
 ## How to rerun
 
@@ -123,6 +124,7 @@ python3 scripts/03_make_manual_check.py    # needs the translation file, which i
 python3 scripts/04_score_manual_check.py   # after labels are filled in
 python3 scripts/06_docx_to_pdf.py          # macOS; Word is not needed
 python3 scripts/07_make_zip.py
+python3 scripts/08_check_source.py PATH    # needs the public file; see data/README.md
 ```
 
 `05_build_report.py` made the first draft. It stops if the report already exists, to protect text written by hand. Edit the report in Word, save it, and run 06 to turn it into a PDF.
@@ -136,7 +138,7 @@ python3 scripts/07_make_zip.py
 - [ ] Fill the blanks ([list of questions](ANSWERS_NEEDED.ja.md))
 - [ ] Label the 100 reviews and write the real count, who did them and the agreement rate
 - [ ] Each member writes their part in "Who Did What"
-- [ ] Decide whether to ask the teacher about the data source and the chat log
+- [ ] Export the original AI chats, or ask the teacher whether the condensed log is enough
 - [ ] Rebuild the PDF after filling the blanks, and check its length and appearance
 - [ ] Build the zip; one person uploads it to the Portal
 
@@ -145,6 +147,7 @@ python3 scripts/07_make_zip.py
 Checked on 2026-12-22:
 
 - The original scripts were rerun on the real data. All values in key_numbers.json matched, and the rebuilt report had the same text.
+- The course file was compared with the public Amazon Reviews 2023 file. All 16,205 rows matched on nine fields, including the text and the user ID. The other 11 public reviews have no text.
 - The AI labelling was not repeated. The saved answers were used.
 
 These errors in the first draft have **all been fixed**. Nothing is left to do here:
@@ -154,4 +157,5 @@ These errors in the first draft have **all been fixed**. Nothing is left to do h
 - Of 131 reviews with billing or cancellation words, the AI labelled only 11 that way. This was missing from the table and was added.
 - 236 reviews with repeated text were said to be listed as a limit but were not. They are now.
 - "Most" of the 168 low-confidence labels were said to be other_or_unclear. It is 55, so the text now says "the largest group".
+- "3 reviews have empty text" was wrong. They say only "None", "n/a" or "NA", and our script read that as empty. No other number changed.
 - "user_id dropped before any AI step" is not supported by the records. The text now says the labelling model was given only titles and text.

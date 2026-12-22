@@ -1,0 +1,30 @@
+{
+ "public_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Subscription_Boxes.jsonl.gz",
+ "public_sha256": "d62b81bd021ab6482e68605a97702f7c9df21314ff9657d3c1d0c34351d66ebd",
+ "course_sha256": "64b1ebda49f03f518bf9158e803afc3b2f2a06bbb4f59ce2f930349fe30cda10",
+ "fields_compared": [
+  "user_id",
+  "asin",
+  "rating",
+  "parent_asin",
+  "title",
+  "text",
+  "date",
+  "helpful_vote",
+  "verified_purchase"
+ ],
+ "course_rows": 16205,
+ "public_rows": 16216,
+ "course_rows_found_in_public": 16205,
+ "course_rows_not_in_public": 0,
+ "public_rows_not_in_course": 11,
+ "public_rows_not_in_course_with_blank_text": 11,
+ "distinct_user_asin_rating_in_course": 16005,
+ "distinct_user_asin_rating_in_both": 16005,
+ "course_columns_not_in_public": [
+  "review_id",
+  "vader_compound",
+  "vader_label",
+  "mentions_cancel"
+ ]
+}

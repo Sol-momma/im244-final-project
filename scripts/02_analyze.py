@@ -7,7 +7,7 @@ plt.rcParams["font.family"] = "DejaVu Serif"
 RAW = os.environ.get("IM244_RAW", "data/raw/IM244 amazon 16205 reviews.xlsx")
 os.makedirs("outputs/figures", exist_ok=True)
 N = {}
-d = pd.read_excel(RAW, sheet_name="Reviews")
+d = pd.read_excel(RAW, sheet_name="Reviews", keep_default_na=False)  # "None", "n/a", "NA" are real review text
 d["text"] = d["text"].fillna("").astype(str); d["title"] = d["title"].fillna("").astype(str)
 N["total_reviews"] = len(d)
 rc = d["rating"].value_counts().sort_index(); N["rating_counts"] = {int(k): int(v) for k, v in rc.items()}
@@ -88,12 +88,13 @@ plt.tight_layout(); plt.savefig("outputs/figures/fig1_complaints.png", dpi=200);
 fig, ax = plt.subplots(figsize=(6, 3))
 ax.bar([str(k) for k in rc.index], rc.values, color=["#C44E52", "#DD8452", "#CCB974", "#64B5CD", "#55A868"])
 ax.set_xlabel("Star rating"); ax.set_ylabel("Reviews"); ax.set_title(f"Ratings of all {len(d):,} reviews")
+ax.margins(y=0.1)
 for i, v in enumerate(rc.values): ax.text(i, v, f"{v:,}", ha="center", va="bottom", fontsize=8)
 plt.tight_layout(); plt.savefig("outputs/figures/fig2_ratings.png", dpi=200); plt.close()
 yy = yr[yr["n"] >= 100]
 fig, ax = plt.subplots(figsize=(6, 3))
 ax.plot(yy.index.astype(str), yy["low_pct"], marker="o", color="#C44E52")
 ax.set_ylabel("1-2 star share (%)"); ax.set_xlabel("Year (years with 100+ reviews)"); ax.set_title("Share of 1-2 star reviews by year"); ax.margins(y=0.15)
-for x, y, n in zip(yy.index.astype(str), yy["low_pct"], yy["n"]): ax.annotate(f"{y}%", (x, y), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=8)
+for x, y, n in zip(yy.index.astype(str), yy["low_pct"], yy["n"]): ax.annotate(f"{y}%", (x, y), textcoords="offset points", xytext=(0, -13 if y == 20.9 else 5), ha="center", fontsize=8)
 plt.tight_layout(); plt.savefig("outputs/figures/fig3_by_year.png", dpi=200); plt.close()
 print(json.dumps(N, indent=1, ensure_ascii=False))
