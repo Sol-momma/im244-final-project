@@ -20,17 +20,6 @@
 - [x] **Judge five tweets.** Use the sheet with your name in `どちらが正しい_20件.xlsx`, which you get from So Momma. The report is complete without it.
 - [ ] **Read the [report](report/IM244C_FinalReport.pdf) before we submit,** and make sure you can explain the numbers.
 
-## Team
-
-| Name | Student ID | Part |
-|---|---|---|
-| 門間壯宇 (So Momma) | 1121765 | Decided to change the data, approved the conclusion and recommendations, contacted the team, coordinated the work done with Claude |
-| 岩瀨友香 (Tomoka Iwase) | 1123565 | Judged 5 tweets, read Section 5 |
-| 内田愛理 (Airi Uchida) | 1121762 | Judged 5 tweets, read Section 2 |
-| 今村雛乃 (Hinano Imamura) | 1131663 | Judged 5 tweets, read Sections 6 and 7 |
-
-AI (Claude Code) made the draft and the analysis on So Momma's side. An AI also proposed the main recommendation and the conclusion, and So Momma read them and agreed. AI also proposed the first trial, costs, benefits, KPI and the second recommendation, and So Momma approved them. So Momma gave the points of So Momma's reflection and AI wrote it. AI drafted the reflections of the other three; each of them needs to check their own before we submit. So Momma used Claude. The parts of the other three and the judgements on the tweets come from the four members' answers, which So Momma put together. So Momma's five tweets were judged with AI.
-
 ## What we suggest
 
 United should start with customer service. Overall it is a somewhat larger complaint than late flights (25.9% against 19.9%), but the two are almost level (28.2% and 26.7%) in the 908 tweets on which all annotators agreed. In our judgement, United can improve it by itself and sooner. It should first try a time limit for replies, and one person for each case until it is solved, in one part of the messages. Then it should measure the effect and expand. Late flights come second: tell passengers early and offer another flight. The reason is a judgement, not a result of the data.
