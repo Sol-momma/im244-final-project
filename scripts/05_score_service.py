@@ -27,7 +27,7 @@ res = {"population": pop, "sample": s.groupby("group").size().to_dict(),
  "phone_words_all_service_tweets": {a: share(full_w[full.airline == a].sum(), (full.airline == a).sum()) for a in AIRLINES},
  "read_twice": {"n": len(two), "same": share(same.sum(), len(two)), "kappa": round(float((same.mean()-pe)/(1-pe)), 3),
                 "phone_same": {"first": int((two.label_first == "phone_unreachable").sum()), "second": int((two.label == "phone_unreachable").sum()), "both": int(((two.label == "phone_unreachable") & (two.label_first == "phone_unreachable")).sum())}},
- "phone_word_check": {"has_phone_word": int(w.sum()), "labelled_phone": int(ph.sum()), "both": int((w & ph).sum()), "labelled_phone_without_word": int((~w & ph).sum())}}
+ "phone_word_check": {"has_phone_word": int(w.sum()), "labelled_phone": int(ph.sum()), "both": int((w & ph).sum()), "labelled_phone_without_word": int((~w & ph).sum()), "without_word_but_agent": int((~w & ph & s.clean.str.contains(r"\bagents?\b", case=False)).sum())}}
 json.dump(res, open("outputs/service_detail.json", "w"), indent=1)
 s[["group", "kind", "clean"]].to_csv("data/private/service_labelled.csv")
 for k in KINDS: print(f"{k:32}", "all", res["all_six_weighted"][k], "| United", res["groups"]["United"][k]["pct"], res["groups"]["United"][k]["ci_low"], res["groups"]["United"][k]["ci_high"], "| other", res["groups"]["Other five"][k]["pct"])

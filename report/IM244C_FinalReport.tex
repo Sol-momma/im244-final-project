@@ -1,0 +1,368 @@
+% IM244C Final Report. First made by scripts/08_build_report.py. Compile with XeLaTeX or Tectonic.
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.54cm,footskip=1.1cm]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,float,longtable,array,enumitem,titlesec,fancyhdr,caption}
+\usepackage[table]{xcolor}\definecolor{linkblue}{HTML}{0B57B7}
+\usepackage{xurl}\urlstyle{same}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksopen,pdftitle={Which Complaint Should United Airlines Fix First? Evidence from Human and LLM Labels of Tweets}]{hyperref}
+% Times New Roman and Songti are on a Mac; the other names are for Overleaf
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Songti TC}{\setCJKmainfont{Songti TC}}{\setCJKmainfont{Noto Serif CJK TC}}
+\renewcommand{\normalsize}{\fontsize{12bp}{13.8bp}\selectfont}
+\newcommand{\sized}[1]{\fontsize{#1bp}{\dimexpr #1bp*12/10\relax}\selectfont}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5bp}\setlength{\emergencystretch}{3em}\clubpenalty=10000\widowpenalty=10000
+\setlength{\tabcolsep}{5bp}\setlength{\LTpre}{6bp}\setlength{\LTpost}{6bp}\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=1.2em,itemsep=4bp,parsep=0pt,topsep=0pt}
+\titleformat{\section}{\fontsize{14bp}{17bp}\selectfont\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12bp}{4bp}\titlespacing*{\subsection}{0pt}{8bp}{2bp}
+\captionsetup{font={small,it},labelsep=period,skip=4bp}
+\setlength{\intextsep}{6bp}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\sized{10}IM244C Final Report | Page \thepage}
+\newcommand{\blank}[1]{{\setlength{\fboxsep}{1bp}\colorbox{yellow}{#1}}}  % still to be filled in
+\newcolumntype{C}[1]{>{\raggedright\arraybackslash}p{\dimexpr 0.99\dimexpr #1cm\relax-2\tabcolsep-\arrayrulewidth\relax}}
+\newcommand{\keep}{\par\penalty-100\ifdim\pagegoal<\maxdimen\ifdim\pagetotal<\pagegoal\ifdim\dimexpr\pagegoal-\pagetotal\relax<2.2cm\relax\newpage\fi\fi\fi}  % no heading alone at the end of a page
+\newcommand{\tabcap}[1]{\par\penalty-100\ifdim\pagegoal<\maxdimen\ifdim\pagetotal<\pagegoal\ifdim\dimexpr\pagegoal-\pagetotal\relax<4.5cm\relax\newpage\fi\fi\fi{\captionof{table}{#1}}\vspace{-4bp}}  % caption above its table
+\begin{document}
+\thispagestyle{fancy}\vspace*{2.5cm}\begin{center}{\fontsize{18bp}{23bp}\selectfont\bfseries Which Complaint Should United Airlines Fix First? Evidence from Human and LLM Labels of Tweets\par}\vspace{16bp}
+IM244C Business Applications of Generative AI (生成式人工智慧之商業應用)\par
+Final Project Report | Instructor: Priyanka Chand Bhatt\par
+Yuan Ze University | Team report | December 2026\par
+\end{center}\vspace{10bp}
+
+{\sized{12}\begin{longtable}{|C{7}|C{4}|}\hline
+\rowcolor[gray]{0.85}\textbf{Name} & \textbf{Student ID} \\ \hline\endhead
+門間壯宇 (So Momma) & 1121765 \\ \hline
+岩瀨友香 (Tomoka Iwase) & 1123565 \\ \hline
+内田愛理 (Airi Uchida) & 1121762 \\ \hline
+今村雛乃 (Hinano Imamura) & 1131663 \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+\vspace{14bp}\begin{center}\begin{minipage}{12cm}{\bfseries Contents}\par\setcounter{tocdepth}{1}\setlength{\parskip}{0pt}\makeatletter\renewcommand*{\l@section}{\vspace{3bp}\@dottedtocline{1}{0pt}{1.5em}}\@starttoc{toc}\makeatother\end{minipage}\end{center}
+\newpage
+
+\keep\section*{Executive Summary}\phantomsection\addcontentsline{toc}{section}{Executive Summary}
+
+\textbf{Problem.} The data set has 2,633 negative tweets to United from about one week of February 2015. An airline cannot fix every complaint at once.
+
+\textbf{Question.} Which complaint should United fix first, and what exactly goes wrong there?
+
+\textbf{Method.} We used 14,485 \href{https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment}{public tweets} to six US airlines whose complaint reasons were labelled by paid people. We ranked the complaints with these human labels. A large language model (LLM) then looked inside the largest group, where no human labels exist. We tested it on 500 new tweets with the ten main reasons; its labels inside customer service could not be tested in this way.
+
+\textbf{Findings.} Customer service is the most common reason at United (25.9\%), ahead of late flights (19.9\%). The lead almost disappears where all annotators agreed (28.2\% against 26.7\%). Inside customer service at United, the largest clear problem is only 13.0\%, and 28.7\% of the tweets do not say what went wrong (LLM labels). At US Airways, Southwest and American, about half of the service complaints are about the phone; at United it is 11.0\%.
+
+\textbf{Verification.} The LLM chose the same reason as the annotators in 68.0\% of the test tweets (kappa 0.59) and chose `customer service' too often. We therefore rank complaints with the human labels.
+
+\textbf{Recommendation.} Start with customer service, as a small trial: one person handles each case until it is solved, with a time limit for the first reply. This choice rests on our judgement that United can change its own service sooner than it can change delays; the data does not prove it. The trial covers problems in only about 6.2\% of United's negative tweets (an estimate), so it should be measured before it is expanded.
+
+\textbf{Keywords.} customer complaints; airlines; Twitter; large language models; annotation
+
+\keep\section{Business Problem}\label{Section:1}
+
+\keep\subsection{The decision}\label{Section:1.1}
+
+United is our main case because it has the most tweets in the data. Its managers must decide which complaint gets a limited budget first. If they choose badly, unhappy customers may leave, and people may contact the airline again about the same problem. We did not check these two effects with data.
+
+\keep\subsection{Earlier studies and the gap}\label{Section:1.2}
+
+Some studies of this data set classify whether a tweet is positive or negative (for example \hyperref[ref:Jimenez-Cruz2024]{Jimenez-Cruz et al., 2024}). \hyperref[ref:Ma2019]{Ma et al. (2019}) studied tweets about United's overbooking crisis of 2017 and suggest that the way United handled it may have upset people more than the overbooking itself. Two studies of airline replies on Twitter come closer to our decision. From September 2014 to May 2015, United answered 40.10\% of the complaints, after 101.81 minutes on average, which is fifth of seven airlines on both measures (\hyperref[ref:Gunarathne2018]{Gunarathne et al., 2018}). A survey asked people who had talked with one US airline (not named) on Twitter. They were more likely to feel better when the problem was solved (odds ratio 3.98; above 1 means more likely) and less likely when they were handed to another department (0.63). The average reply time in the conversation had no significant effect. Service complaints were harder to repair than complaints about delays or bags (\hyperref[ref:Gunarathne2017]{Gunarathne et al., 2017}).
+
+In one study an LLM labelled tweets and news more accurately than crowd workers (\hyperref[ref:Gilardi2023]{Gilardi et al., 2023}), but the quality of LLMs changes from task to task, so each use must be validated against human labels (\hyperref[ref:Pangakis2023]{Pangakis et al., 2023}).
+
+\keep\subsection{Questions and contribution}\label{Section:1.3}
+
+None of the studies above asks which complaint one airline should fix first. This report does. It ranks the complaints with human labels, tests how certain the first place is, looks inside the largest group with an LLM, and measures where that LLM is wrong.
+
+RQ1. Which reason for complaint is the most common at United, and is its lead certain?
+
+RQ2. What exactly goes wrong inside the largest group?
+
+RQ3. How far can an LLM be trusted to label these complaints?
+
+In the four levels of analytics from Week 1 of this course, RQ1 is descriptive and RQ2 is diagnostic. Our recommendation is prescriptive, but we have no predictive step: the data cannot show what a change would achieve. That is why we recommend a trial.
+
+\keep\section{Data}\label{Section:2}
+
+\keep\subsection{Source}\label{Section:2.1}
+
+We used \href{https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment}{Twitter US Airline Sentiment} (\hyperref[ref:Figure Eight2019]{Figure Eight, 2019}; licence CC BY-NC-SA 4.0), a public data set on Kaggle. We downloaded \href{https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment}{a copy from Hugging Face}. It has 14,640 tweets to six airlines from 2015-02-16 to 2015-02-24. Paid annotators marked each tweet as positive, neutral or negative and gave each negative tweet one of ten reasons. We used the columns tweet\_\allowbreak{}id, airline\_\allowbreak{}sentiment, negativereason, their two confidence values, airline, text and tweet\_\allowbreak{}created. Our zip has all rows in data/\allowbreak{}submission/\allowbreak{}Tweets\_\allowbreak{}submission.csv, without names and places.
+
+\keep\subsection{Cleaning}\label{Section:2.2}
+
+\tabcap{Cleaning log.}
+
+{\sized{10}\begin{longtable}{|C{3.2}|C{4}|C{8.8}|}\hline
+\rowcolor[gray]{0.85}\textbf{Problem found} & \textbf{How many} & \textbf{Decision and reason} \\ \hline\endhead
+Repeated tweet\_\allowbreak{}id & 155 rows, all American & Kept the row with the highest annotator confidence, because the text is the same. 14,485 tweets are left, 9,084 of them negative (62.7\%). \\ \hline
+Wrong airline name & 2,218 of 2,222 `Delta' tweets & The text names JetBlue. We kept the rows and call the group `JetBlue (marked Delta)'. \\ \hline
+Damaged text & 13.4\% of negative tweets & `late' and `cancel' had been replaced by the label names, even inside words (`reLate Flightd'). We changed them back before the LLM test, so that the text does not give away the answer. \\ \hline
+Unsure labels & 19.3\% of negative tweets & Confidence of the reason is below 0.5. We kept them and repeated the ranking with only the tweets on which all annotators agreed. \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\keep\subsection{What the data cannot tell us}\label{Section:2.3}
+
+The tweets cover one week of 2015 and only people who tweeted. Twitter users are not all passengers, and complaints today may differ. We do not know how the tweets were collected. Weather or other events of that week may have changed the mix. There are no costs, sales or passenger numbers, so we cannot calculate a real return on investment (\hyperref[Section:6.3]{Section 6.3} uses assumed numbers).
+
+\keep\section{GenAI Workflow}\label{Section:3}
+
+We used Claude Code (Claude Opus 5.6) because it can run scripts and start separate agents. Every number from our data comes from a script, following the Week 4 rule `compute first, then describe'.
+
+\tabcap{Workflow from data to answer.}
+
+{\sized{10}\begin{longtable}{|C{2.4}|C{7.6}|C{6}|}\hline
+\rowcolor[gray]{0.85}\textbf{Step} & \textbf{What the AI did} & \textbf{How it was checked} \\ \hline\endhead
+1. Prepare & Wrote and ran Python scripts that clean and count & Run again from the files in our zip: same results (rerun\_\allowbreak{}check.txt) \\ \hline
+2. Tune & Two agents, one for each prompt version, labelled the same 100 random negative tweets & Compared with the human labels \\ \hline
+3. Test & Five new agents labelled 500 other tweets once with v2 & \hyperref[Section:5]{Section 5} \\ \hline
+4. Look closer & Six new agents sorted 600 service complaints into nine problems & Second reading and word search (\hyperref[Section:5.3]{Section 5.3}) \\ \hline
+5. Write & Drafted the figures, tables and English text & Numbers compared with the script output \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\textbf{How we improved the prompt.} In tuning and test, the agents opened only the instructions and a file with IDs and tweet texts, not the human labels; their logs show this. Prompt v1 gave each reason a short definition. It agreed with the annotators in 68 of 100 tweets and called 7 of 18 cancelled flights `customer service'. In v2 we repaired the damaged words, rewrote some definitions and added four rules. Agreement rose to 75 of 100, and 2 of the 18 were still wrong in this way. We made these changes at once and used only 100 tweets, so we cannot say which one helped, or rule out chance (95\% intervals 58.3-76.3\% and 65.7-82.5\%). The rules of v2 are:
+
+{\sized{10}\textit{1. If the tweet says a flight was cancelled, choose Cancelled Flight, even if it also complains about phone calls, rebooking or refunds. 2. Otherwise, if it names a delay, a bag problem or a problem on board, choose that label, even if it also complains about service. 3. If the customer asks the company for help, or complains about fees, refunds, compensation or how the company answers, choose Customer Service Issue, not Flight Booking Problems. 4. If the complaint is about how the company treats customers but gives no detail, choose Customer Service Issue. Use Can't Tell only when nothing in the tweet points to a reason.}\par}
+
+\keep\section{Analysis and Findings}\label{Section:4}
+
+\keep\subsection{Customer service comes first at United, but its lead is not certain (RQ1)}\label{Section:4.1}
+
+At United, 25.9\% (24.2-27.6\%) of the negative tweets are about customer service and 19.9\% (18.5-21.5\%) about late flights. Lost or late bags are 10.2\%, against 7.9\% for all six airlines. In 14.4\% the annotators could not tell the reason. Customer service is also first on each of the 8 days with more than 100 tweets, so the order does not come from one bad day (\hyperref[Appendix:C]{Appendix C}).
+
+\begin{figure}[H]\centering\includegraphics[width=4.1in]{../outputs/figures/fig5_lead.png}
+\caption{The lead of customer service at United almost disappears where all annotators agreed. Human labels, 95\% intervals; number of tweets in brackets.}\label{Figure:1}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=4.0in]{../outputs/figures/fig1_reasons.png}
+\caption{Customer service leads at United and at all six airlines. Human labels, 95\% intervals.}\label{Figure:2}\end{figure}
+
+The lead depends on which labels we trust (\hyperref[Figure:1]{Figure 1}). In the 908 United tweets on which all annotators agreed, customer service has 256 (28.2\%) and late flights 242 (26.7\%), which is almost level. This group is not typical: annotators agreed on 46.1\% of the late-flight tweets but only 37.6\% of the service tweets, so late flights are more likely to remain in it. For United this means that size alone does not decide what to fix first.
+
+Customer service is first at five of the six airlines; at JetBlue (marked Delta) late flights are first with 28.2\% (\hyperref[Figure:5]{Figure 5} in \hyperref[Appendix:C]{Appendix C}). It is thus not only a problem of United.
+
+\keep\subsection{United has no single service problem, unlike three other airlines (RQ2)}\label{Section:4.2}
+
+`Customer service' is too wide to act on. The LLM therefore read 300 of United's 681 service complaints and 300 of the 2,201 at the other airlines (the same text counts once), and chose one of nine problems for each. It knew that people had labelled all of them as customer service. Claude wrote the nine problems after reading 40 other complaints, which are not counted.
+
+\begin{figure}[H]\centering\includegraphics[width=4.0in]{../outputs/figures/fig3_service_detail.png}
+\caption{Phone problems are the largest group at the other five airlines together, but not at United. LLM labels, 95\% intervals; no human labels exist at this level.}\label{Figure:3}\end{figure}
+
+\begin{itemize}
+\item United: reached but not solved 13.0\%; refunds, fees or rules 11.3\%; no answer by phone 11.0\%; no written reply 11.0\%. In 28.7\% the tweet does not say what went wrong. One change will therefore not solve most service complaints.
+\item Other airlines: not getting through by phone is 48.0\% (42.4-53.6\%). It comes mainly from US Airways, Southwest and American (\hyperref[Figure:4]{Figure 4}). A word search without AI on all service complaints gives the same picture. JetBlue and Virgin America are close to United, but their samples are very small.
+\end{itemize}
+
+\begin{figure}[H]\centering\includegraphics[width=4.0in]{../outputs/figures/fig6_phone.png}
+\caption{Phone problems are common at three airlines, but not at United. In brackets: complaints read by the LLM; complaints in the word search. 95\% intervals.}\label{Figure:4}\end{figure}
+
+\keep\section{Verification}\label{Section:5}
+
+\keep\subsection{How well the LLM agrees with people (RQ3)}\label{Section:5.1}
+
+The reference is the label of the paid annotators, not of our team, and it is not the truth either. We fixed the prompt, the sample and the measures before the test, saved the answers, and changed nothing afterwards. Scripts and Claude Code ran these checks, not people.
+
+\tabcap{Agreement between the LLM and the annotators. Kappa corrects for chance (1 = perfect, 0 = chance).}
+
+{\sized{10}\begin{longtable}{|C{6}|C{3}|C{4.6}|C{2.4}|}\hline
+\rowcolor[gray]{0.85}\textbf{Test tweets} & \textbf{Same label} & \textbf{Agreement (95\% interval)} & \textbf{Kappa} \\ \hline\endhead
+All & 340 of 500 & 68.0\% (63.8-71.9\%) & 0.59 \\ \hline
+All annotators agreed & 178 of 205 & 86.8\% (81.5-90.8\%) & 0.82 \\ \hline
+Annotators did not all agree & 162 of 295 & 54.9\% (49.2-60.5\%) & 0.45 \\ \hline
+United only & 74 of 122 & 60.7\% (51.8-68.9\%) & 0.51 \\ \hline
+LLM confidence 0.8 or more & 243 of 295 & 82.4\% (77.6-86.3\%) & 0.77 \\ \hline
+LLM confidence below 0.8 & 97 of 205 & 47.3\% (40.6-54.1\%) & 0.35 \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+The LLM matched the annotators in 68.0\% of the tweets. A rule that always answers `customer service' would reach 35.2\%. A kappa of 0.59 is `moderate' on Cohen's scale but `weak' on the stricter scale of \hyperref[ref:McHugh2012]{McHugh (2012}), so the LLM cannot replace people here. The LLM agrees more often where people also agree with each other. With LLM labels the first two reasons stay the same, but customer service grows from 35.2\% to 41.8\% and late flights from 18.8\% to 20.8\%. The LLM thus makes the first group look larger than it is. Its most common mistake is to choose `customer service' (\hyperref[Figure:7]{Figure 7} in \hyperref[Appendix:C]{Appendix C}, with precision and recall for each reason).
+
+\textbf{Second look.} The 4 members of our team judged 20 random tweets on which the LLM and the annotators disagreed. The sheet did not say which label came from the LLM. The answers preferred the LLM's label in 10, the annotators' in 5, accepted both in 2 and neither in 3. So 5 of the tweets do not fit exactly one label. This is not an independent human check, and the sample is small.
+
+\keep\subsection{Mistakes of the AI, and what we did}\label{Section:5.2}
+
+v2 agreed in 75\% of the tuning tweets but in 68\% of the new ones. A prompt can look better on the tweets it was tuned on, although this difference could also be chance.
+
+\tabcap{Mistakes that we found. Tweets are described in our own words.}
+
+{\sized{10}\begin{longtable}{|C{7}|C{4.2}|C{4.8}|}\hline
+\rowcolor[gray]{0.85}\textbf{What the AI did} & \textbf{Human label or fact} & \textbf{What we did} \\ \hline\endhead
+Called a long wait on the phone about a cancelled flight `customer service' (tuning) & Cancelled flight & Fixed: with v2 the label matched \\ \hline
+Called 35 of 76 `can't tell' tweets `customer service' (test). Our rule 4 may have caused this & Can't tell & Not fixed, because the test was already done. We rank with human labels \\ \hline
+Called 13 of 22 booking problems `customer service' (test) & Booking problem & Not fixed; same reason \\ \hline
+Told So Momma that the data covers `about one month' & About one week (16-24 February) & Corrected from the dates in the file \\ \hline
+Wrote that service and late flights are `about the same size' at United & 25.9\% against 19.9\%; almost level only with full agreement & Corrected after an AI reviewer compared the sentence with the numbers \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\keep\subsection{The nine service problems have a weaker check}\label{Section:5.3}
+
+A second agent read 120 of the 600 complaints again and gave the same label in 94.2\%. This shows that the LLM is consistent, not that it is right. Of the 177 tweets labelled as phone problems, 142 contain a phone word such as `hold' or `call'; the other 35 do not, so some of these labels may be wrong.
+
+\keep\section{Recommendations}\label{Section:6}
+
+We recommend two actions. The first is only a trial, because our data cannot show its effect.
+
+\keep\subsection{Two actions}\label{Section:6.1}
+
+\tabcap{Two actions, in order of priority. Costs and benefits are assumptions, because the data has no costs.}
+
+{\sized{10}\begin{longtable}{|C{3.7}|C{3.1}|C{1.9}|C{2.6}|C{4.7}|}\hline
+\rowcolor[gray]{0.85}\textbf{Action} & \textbf{Linked finding} & \textbf{Cost} & \textbf{Expected benefit} & \textbf{KPI and target} \\ \hline\endhead
+1. Customer service: in one part of the messages to United, set a time limit for the reply and let one person handle each case until it is solved & 25.9\% of complaints. No written reply 11.0\% and not solved 13.0\% of service complaints (LLM labels) & Staff and training & Fewer service complaints and fewer repeated contacts & Main: share of cases solved at the first contact. Also: time to the first reply. Measure today first. Provisional target, our assumption: one tenth better in 3 months (for example from 50\% to 55\% solved) \\ \hline
+2. Late flights: tell passengers early and offer another flight & Second most common: 19.9\% & A notice system and staff & Fewer complaints about late flights & Time from knowing about a delay to telling passengers; share of late-flight complaints. No target yet \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\keep\subsection{Implications for managers}\label{Section:6.2}
+
+\textbf{Why customer service first.} United decides itself how it answers customers, while delays also depend on weather and crowded airports. This is a judgement, not a result of our data. Earlier research shows a need: United left about 60\% of the complaints on Twitter without an answer. It also gives a warning: at another study's airline, service complaints were harder to repair (\hyperref[Section:1.2]{Section 1.2}). This is one more reason for a trial.
+
+\textbf{What to watch.} In the survey of \hyperref[Section:1.2]{Section 1.2}, a solved problem had the strongest positive link with feeling better, and a handoff had a negative one. This supports giving each case to one person, and it is why the share of solved cases is our main KPI. Reply time inside a conversation had no significant effect; the time limit is there so that people get an answer at all.
+
+\keep\subsection{What to expect, and an example of the ROI}\label{Section:6.3}
+
+The two problems in the trial are 24.0\% of United's service complaints, but only about 6.2\% of all its negative tweets (an estimate). Phone and written-reply problems together are only about 5.7\% (an estimate), so late flights stay the second priority. If the main KPI improves, United can add phone support; if not, it should not expand the trial.
+
+\textbf{Example.} All numbers here are assumed; none comes from our data. A trial handles 10,000 cases, every unsolved case leads to one more contact, a contact costs \$5, and the trial costs \$2,000 more than today's service. If the solved share rises from 50\% to 55\%, 500 contacts and \$2,500 are saved. ROI = (\$2,500 - \$2,000) /\allowbreak{} \$2,000 = 25\%. If it rises only to 52\%, the ROI is -50\%. The trial pays for itself if the share rises by at least 4 points. United should put its own numbers into this formula.
+
+\keep\section{Risks and Responsible AI}\label{Section:7}
+
+\keep\subsection{Risks and controls}\label{Section:7.1}
+
+\tabcap{Risks in this project and how we controlled them.}
+
+{\sized{10}\begin{longtable}{|C{2.4}|C{6}|C{7.6}|}\hline
+\rowcolor[gray]{0.85}\textbf{Risk} & \textbf{In this project} & \textbf{Control} \\ \hline\endhead
+Privacy & Tweets can be found by their ID and may name people & The agents did not get account names of private users. In the data in our zip we hid the names and contact details that we found, after the AI had read the tweets; some may remain. We quote no tweets \\ \hline
+Bias & People who tweet are not all passengers. The LLM overuses `customer service' & We do not call the shares `all customers'. The ranking uses human labels \\ \hline
+Wrong answers & The LLM differed from the annotators in 160 of 500 tweets, and in 17.6\% even when its confidence was 0.8 or more & Test on new tweets, mistakes listed, intervals shown. The LLM's own confidence is not used as proof \\ \hline
+Known data & The data set is popular, so the model may have seen its labels in training & We cannot rule this out. Agreement on new data may be lower \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+We would not let the AI make the final decision on a refund or deal with an angry customer. A person should decide when a mistake can cost money or trust. This is a judgement.
+
+\keep\subsection{Limitations and future research}\label{Section:7.2}
+
+We studied one week and one platform, and the ranking is a count, not a measure of harm or cost. Customer service may look larger than it is, because people who cannot get through by phone may be more likely to write on Twitter; we did not test this guess. The nine service problems have no human labels. Future work could use newer data from several platforms, let two people label the service problems, and add cost and customer loyalty to the ranking.
+\par\ifdim\pagegoal<\maxdimen\ifdim\dimexpr\pagegoal-\pagetotal\relax<4.5cm\relax\newpage\fi\fi
+
+\keep\section*{Who Did What}\phantomsection\addcontentsline{toc}{section}{Who Did What}
+
+{\sized{10}\begin{longtable}{|C{2.2}|C{4.8}|C{9}|}\hline
+\rowcolor[gray]{0.85}\textbf{Student ID} & \textbf{Name} & \textbf{Part done} \\ \hline\endhead
+1121765 & 門間壯宇 (So Momma) & Prepared this report for the team with Claude, decided to change the data, approved the conclusion, coordinated the team, and judged 5 tweets with AI \\ \hline
+1123565 & 岩瀨友香 (Tomoka Iwase) & Judged 5 tweets where the LLM and the annotators disagreed; read \hyperref[Section:5]{Section 5} \\ \hline
+1121762 & 内田愛理 (Airi Uchida) & Judged 5 tweets where the LLM and the annotators disagreed; read \hyperref[Section:2]{Section 2} \\ \hline
+1131663 & 今村雛乃 (Hinano Imamura) & Judged 5 tweets where the LLM and the annotators disagreed; read Sections 6 and 7 \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\keep\section{Conclusion}\label{Section:8}
+
+\keep\subsection{Answer}\label{Section:8.1}
+
+United should start with customer service. It is somewhat larger than late flights (25.9\% against 19.9\%), but almost level where all annotators agreed, so the choice also rests on our judgement that United can improve its own service sooner. The next steps are to measure today's values, run the trial in one part of the messages, and expand it only if it works. Late flights come next.
+
+\keep\subsection{The course and this project: our reflections}\label{Section:8.2}
+
+\textbf{So Momma.} This course began with one habit: ask, get, verify, decide. Week 1 taught us to start from a business question and then choose the tool, so this report starts from United's decision. Week 2 was about understanding and cleaning data before asking an AI about it; here we found 155 repeated rows and a wrong airline name. Week 3 opened the language model itself and showed that it chooses words that are likely, not words that are true. Week 4 was about automatic reports and warned that fluent is not the same as correct, so we compared our text with the numbers. In one exercise I labelled ten reviews myself, and both AI tools disagreed with me on two of them. In the mid-term we had to make an AI fail on purpose, explain why, and correct it.
+
+In this project the AI failed without any help from us, and I was surprised how confident it sounded. It told me that the data covered about one month, but it was about one week. It wrote that customer service and late flights were about the same size at United, although over all tweets they are not. It also put too many tweets into `customer service'. The dates in the file, the numbers and the human labels showed these mistakes. AI is fast and useful, but it does make mistakes, so I should not trust everything it says. I need to be careful and check it. Next time, I want to decide how to check before I start using AI.
+
+\textbf{Tomoka Iwase.} The AI agreed with the human labels in only 68.0\% of the test tweets, which is too low to trust it without checking. Its text sounds natural even when it is wrong, so easy to read and correct are two different things. A better prompt raised the agreement from 68 to 75 of 100 tweets, but on new tweets it was 68.0\% again. I learned not to trust an improvement on a few examples too much. When I judged five tweets, one could be about the seat or about service, and two fit neither label, so it is natural that AI and people differ.
+
+\textbf{Airi Uchida.} The data itself had mistakes: almost all tweets marked Delta were really about JetBlue. We should doubt the data before we analyse it. The human labels have limits too. All annotators agreed on only 205 of the 500 test tweets, so it is hard to say what the right answer is. Public tweets can also contain names and contact details, so we should decide what to hide before we give data to an AI. One tweet that I judged looked like a late flight at first, but it was about a change of time without notice. It is hard to choose one answer for a short text.
+
+\textbf{Hinano Imamura.} AI can sort many tweets quickly, so people should use the time they save for checking. It chose `customer service' too often, so we need to look at the direction of its mistakes and not only at their number. The numbers alone could not decide between customer service and late flights; a person has to choose and give a reason. Even if AI writes the text, we are the ones who submit it, so we should not include a number that we cannot explain. One tweet that I judged was about a long wait and also about rude staff, and I could not choose one label. This showed me why people need to read the tweets themselves.
+
+\keep\subsection{AI use statement}\label{Section:8.3}
+
+So Momma used Claude, and So Momma's five tweets were judged with AI (\hyperref[Section:5.1]{Section 5.1}). For the work in this report we used Claude Code (Claude Opus 5.6): it wrote and ran the scripts, labelled tweets, made the figures, and drafted the analysis, the recommendations and this text in English. So Momma's requests went through another AI agent for most of the work, which also arranged reviews by AI agents (chat/\allowbreak{}organizer\_\allowbreak{}chat.md). AI proposed the recommendations, the conclusion and the limits of the AI, and So Momma read and approved them. So Momma gave the points of So Momma's reflection, and AI wrote it out. AI drafted the reflections of the other three members, and each member added one point. AI also helped to write up the members' answers. All figures from our data were checked by scripts against the data file. The files are listed in \hyperref[Appendix:A]{Appendix A}. The analysis and recommendations are our own, and the team is responsible for what we submit.
+
+\keep\section*{References}\phantomsection\addcontentsline{toc}{section}{References}
+
+{\phantomsection\label{ref:Bhatt2026}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Bhatt, P. C. (2026). IM244C Business applications of generative AI [Lecture slides, Weeks 1-4, and final project instructions]. Yuan Ze University.\par}
+
+{\phantomsection\label{ref:Figure Eight2019}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Figure Eight. (2019). Twitter US airline sentiment (Version 4) [Data set]. Kaggle. \url{https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment} (copy used: \url{https://huggingface.co/datasets/osanseviero/twitter-airline-sentiment})\par}
+
+{\phantomsection\label{ref:Gilardi2023}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Gilardi, F., Alizadeh, M., \& Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120. \url{https://doi.org/10.1073/pnas.2305016120}\par}
+
+{\phantomsection\label{ref:Gunarathne2017}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Gunarathne, P., Rui, H., \& Seidmann, A. (2017). Whose and what social media complaints have happier resolutions? Evidence from Twitter. Journal of Management Information Systems, 34(2), 314-340. \url{https://doi.org/10.1080/07421222.2017.1334465}\par}
+
+{\phantomsection\label{ref:Gunarathne2018}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Gunarathne, P., Rui, H., \& Seidmann, A. (2018). When social media delivers customer service: Differential customer treatment in the airline industry. MIS Quarterly, 42(2), 489-520. \url{https://doi.org/10.25300/MISQ/2018/14290}\par}
+
+{\phantomsection\label{ref:Jimenez-Cruz2024}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Jimenez-Cruz, R., Ruiz-Soto, G., \& Gonzalez-Mendoza, M. (2024). US airlines Twitter opinion analysis: Classifying positive or negative comments. Research in Computing Science, 153(12), 119-127.\par}
+
+{\phantomsection\label{ref:Ma2019}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Ma, J., Tse, Y. K., Wang, X., \& Zhang, M. (2019). Examining customer perception and behaviour through social media research - An empirical study of the United Airlines overbooking crisis. Transportation Research Part E: Logistics and Transportation Review, 127, 192-205. \url{https://doi.org/10.1016/j.tre.2019.05.004}\par}
+
+{\phantomsection\label{ref:McHugh2012}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 McHugh, M. L. (2012). Interrater reliability: The kappa statistic. Biochemia Medica, 22(3), 276-282. \url{https://doi.org/10.11613/BM.2012.031}\par}
+
+{\phantomsection\label{ref:Pangakis2023}\sized{10}\setlength{\parskip}{3bp}\hangindent=1.2cm\hangafter=1 Pangakis, N., Wolken, S., \& Fasching, N. (2023). Automated annotation with generative AI requires validation. arXiv. \url{https://arxiv.org/abs/2306.00176}\par}
+\newpage
+
+\keep\section*{Appendix A: AI Use Log}\phantomsection\addcontentsline{toc}{section}{Appendix A: AI Use Log}\label{Appendix:A}
+
+{\sized{10}\begin{longtable}{|C{0.8}|C{4.6}|C{5}|C{5.6}|}\hline
+\rowcolor[gray]{0.85}\textbf{\#} & \textbf{Step} & \textbf{Prompt} & \textbf{Result file} \\ \hline\endhead
+1 & Tuning, 100 tweets, first version & prompts/\allowbreak{}classify\_\allowbreak{}v1.md & raw\_\allowbreak{}outputs/\allowbreak{}dev\_\allowbreak{}v1.json \\ \hline
+2 & Tuning, same 100 tweets & prompts/\allowbreak{}classify\_\allowbreak{}v2.md & raw\_\allowbreak{}outputs/\allowbreak{}dev\_\allowbreak{}v2.json \\ \hline
+3 & Test, 500 tweets, five agents & prompts/\allowbreak{}classify\_\allowbreak{}v2.md & raw\_\allowbreak{}outputs/\allowbreak{}test\_\allowbreak{}1.json to test\_\allowbreak{}5.json \\ \hline
+4 & Nine service problems, 600 tweets, six agents & prompts/\allowbreak{}service\_\allowbreak{}detail\_\allowbreak{}v1.md & raw\_\allowbreak{}outputs/\allowbreak{}service\_\allowbreak{}main\_\allowbreak{}1.json to service\_\allowbreak{}main\_\allowbreak{}6.json \\ \hline
+5 & Second reading, 120 of the 600 tweets & prompts/\allowbreak{}service\_\allowbreak{}detail\_\allowbreak{}v1.md & raw\_\allowbreak{}outputs/\allowbreak{}service\_\allowbreak{}again.json \\ \hline
+6 & Scripts, figures, draft report, search for earlier studies & chat/\allowbreak{}main\_\allowbreak{}chat.md & scripts/\allowbreak{}, outputs/\allowbreak{}, report/\allowbreak{} \\ \hline
+7 & Chats of steps 1-5 & prompts/\allowbreak{}subagent\_\allowbreak{}task.md & chat/\allowbreak{}labelling\_\allowbreak{}agents/\allowbreak{} (14 files) \\ \hline
+8 & Topic, choice of data, main recommendation; reviews by AI agents & chat/\allowbreak{}organizer\_\allowbreak{}chat.md & Sections 4, 6 and 8 \\ \hline
+- & Second look at 20 tweets, four members & - & human\_\allowbreak{}check/\allowbreak{}answers.json \\ \hline
+9 & Settings that were loaded & chat/\allowbreak{}settings\_\allowbreak{}loaded.md & - \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+An earlier version of this project used other data (Amazon reviews). So Momma changed the data on 2026-12-22. Nothing from that version is used here.
+
+Files in the AI folder: chat/\allowbreak{} (the Claude Code chat; the chat of So Momma and the organizer agent, with the reports of the AI reviewers; the 14 labelling agents; the settings they loaded; private parts are hidden and marked), work\_\allowbreak{}record.md (a short summary), rerun\_\allowbreak{}check.txt, analysis\_\allowbreak{}plan.md, prompts/\allowbreak{} (classify\_\allowbreak{}v1, classify\_\allowbreak{}v2, service\_\allowbreak{}detail\_\allowbreak{}v1, subagent\_\allowbreak{}task), raw\_\allowbreak{}outputs/\allowbreak{} (every AI answer, with SHA256.txt). The scripts written by the AI are in scripts/\allowbreak{}. The tweets with their AI labels are in data/\allowbreak{}submission/\allowbreak{}.
+
+\keep\section*{Appendix B: Contribution}\phantomsection\addcontentsline{toc}{section}{Appendix B: Contribution}\label{Appendix:B}
+
+See the table `Who Did What' after \hyperref[Section:7]{Section 7}. More details:
+
+{\sized{10}\begin{longtable}{|C{5.4}|C{10.6}|}\hline
+\rowcolor[gray]{0.85}\textbf{Name} & \textbf{Details} \\ \hline\endhead
+門間壯宇 (So Momma), 1121765 & Prepared this report for the team. Decided to change the data. Asked to check whether the data is reliable and can be submitted. Read and approved the conclusion and the recommendations. Gave the points for the reflection. Contacted the team, arranged the GitHub repository, and coordinated the analysis and the writing, which were done with Claude. \\ \hline
+岩瀨友香 (Tomoka Iwase), 1123565 & Judged 5 tweets where the LLM and the annotators disagreed. Read \hyperref[Section:5]{Section 5}. \\ \hline
+内田愛理 (Airi Uchida), 1121762 & Judged 5 tweets where the LLM and the annotators disagreed. Read \hyperref[Section:2]{Section 2}. \\ \hline
+今村雛乃 (Hinano Imamura), 1131663 & Judged 5 tweets where the LLM and the annotators disagreed. Read Sections 6 and 7. \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+\newpage
+
+\keep\section*{Appendix C: Further Results}\phantomsection\addcontentsline{toc}{section}{Appendix C: Further Results}\label{Appendix:C}
+
+\begin{figure}[H]\centering\includegraphics[width=5.1in]{../outputs/figures/fig2_airlines.png}
+\caption{Customer service is first at five of the six airlines. Share of negative tweets (\%), human labels.}\label{Figure:5}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=4.7in]{../outputs/figures/fig7_days.png}
+\caption{Customer service is first on each day shown. Negative tweets at all six airlines, human labels.}\label{Figure:6}\end{figure}
+
+\tabcap{Negative tweets per day, human labels. Days with more than 100 tweets. The last day ends at about noon. The number about doubles on 22 and 23 February; the data does not say why.}
+
+{\sized{10}\begin{longtable}{|C{4}|C{1.5}|C{1.5}|C{1.5}|C{1.5}|C{1.5}|C{1.5}|C{1.5}|C{1.5}|}\hline
+\rowcolor[gray]{0.85}\textbf{Day (Feb. 2015)} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} & \textbf{21} & \textbf{22} & \textbf{23} & \textbf{24} \\ \hline\endhead
+All negative & 838 & 736 & 751 & 835 & 1,049 & 2,261 & 1,917 & 694 \\ \hline
+Customer service & 278 & 222 & 199 & 231 & 346 & 714 & 674 & 219 \\ \hline
+Late flight & 142 & 129 & 182 & 202 & 173 & 454 & 279 & 89 \\ \hline
+Cancelled flight & 93 & 36 & 46 & 45 & 131 & 268 & 163 & 49 \\ \hline
+United, negative & 272 & 257 & 272 & 342 & 365 & 532 & 449 & 142 \\ \hline
+United, service & 75 & 61 & 84 & 91 & 85 & 127 & 110 & 48 \\ \hline
+United, late flight & 53 & 45 & 71 & 77 & 64 & 118 & 78 & 17 \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+
+\begin{figure}[H]\centering\includegraphics[width=4.5in]{../outputs/figures/fig4_confusion.png}
+\caption{The LLM's most common mistake is to choose `customer service'. Annotators' label (rows) and LLM label (columns), 500 test tweets.}\label{Figure:7}\end{figure}
+
+\tabcap{The LLM's labels against the annotators' in the test. Precision: how often the LLM's label matches. Recall: how many of the annotators' labels the LLM found. The last rows have few tweets.}
+
+{\sized{10}\begin{longtable}{|C{5}|C{2.6}|C{2.6}|C{2.9}|C{2.9}|}\hline
+\rowcolor[gray]{0.85}\textbf{Reason} & \textbf{Annotators} & \textbf{LLM} & \textbf{Precision} & \textbf{Recall} \\ \hline\endhead
+Customer service & 176 & 209 & 66.0\% & 78.4\% \\ \hline
+Late flight & 94 & 104 & 78.8\% & 87.2\% \\ \hline
+Can't tell & 76 & 35 & 65.7\% & 30.3\% \\ \hline
+Lost or late bag & 38 & 46 & 73.9\% & 89.5\% \\ \hline
+Cancelled flight & 37 & 36 & 77.8\% & 75.7\% \\ \hline
+Problem on board & 29 & 24 & 66.7\% & 55.2\% \\ \hline
+Booking problem & 22 & 22 & 36.4\% & 36.4\% \\ \hline
+Staff behaviour & 15 & 19 & 36.8\% & 46.7\% \\ \hline
+Long lines & 9 & 2 & 100.0\% & 22.2\% \\ \hline
+Damaged bag & 4 & 3 & 66.7\% & 50.0\% \\ \hline
+\end{longtable}\addtocounter{table}{-1}}
+\end{document}

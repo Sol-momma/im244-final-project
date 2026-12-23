@@ -26,6 +26,7 @@ N = {
  "reason_confidence": {"median": round(float(neg.negativereason_confidence.median()), 3), "full_agreement": share((neg.negativereason_confidence == 1).sum(), len(neg)),
                        "below_0.5": share((neg.negativereason_confidence < .5).sum(), len(neg))},
  "reasons_only_full_agreement": shares(neg[neg.negativereason_confidence == 1]),
+ "united_only_full_agreement": shares(neg[(neg.negativereason_confidence == 1) & (neg.airline == "United")]),
  "days": {day: {"tweets": int((d.day == day).sum()), "negative": len(x), "reasons": x.negativereason.value_counts().to_dict()} for day, x in neg.groupby("day")},
  "days_united": {day: {"negative": len(x), "reasons": x.negativereason.value_counts().to_dict()} for day, x in neg[neg.airline == "United"].groupby("day")},
 }
@@ -44,8 +45,9 @@ for name, part, pre in (("dev", s[:N_DEV], "D"), ("test", s[N_DEV:], "T")):
         json.dump(recs[b:b+100], open(f"data/private/{name}_input/{name}_{b//100+1}.json", "w"), ensure_ascii=False, indent=0)
     part[["id", "tweet_id", "airline", "day", "negativereason", "negativereason_confidence", "clean"]].to_csv(f"data/private/{name}_labels.csv", index=False)
 json.dump(N, open("outputs/key_numbers.json", "w"), indent=1)
-show = {k: v for k, v in N.items() if k not in ("airlines", "days", "days_united", "reasons_only_full_agreement", "reasons_raw_counts")}
+show = {k: v for k, v in N.items() if k not in ("airlines", "days", "days_united", "reasons_only_full_agreement", "united_only_full_agreement", "reasons_raw_counts")}
 print(json.dumps(show))
 for a in AIRLINES: print(a, N["airlines"][a]["negative"], [(l, N["airlines"][a]["reasons"][l]["pct"]) for l in N["airlines"][a]["order"][:4]])
 for k, v in N["days"].items(): print(k, v["tweets"], v["negative"], dict(list(v["reasons"].items())[:4]))
 print("full agreement only", [(l, v["pct"]) for l, v in N["reasons_only_full_agreement"].items()])
+print("United, full agreement only", [(l, v["count"], v["n"], v["pct"]) for l, v in N["united_only_full_agreement"].items()])

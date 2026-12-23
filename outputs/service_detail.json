@@ -312,6 +312,7 @@
   "has_phone_word": 192,
   "labelled_phone": 177,
   "both": 142,
-  "labelled_phone_without_word": 35
+  "labelled_phone_without_word": 35,
+  "without_word_but_agent": 6
  }
 }

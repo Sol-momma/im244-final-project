@@ -1,7 +1,8 @@
 """Shared by the numbered scripts: loading, removing duplicates, and 95% intervals."""
-import html, math, re
+import html, math, os, re
 import pandas as pd
-RAW = "data/raw/Tweets.csv"
+RAW = "data/raw/Tweets.csv"  # the downloaded file; the zip has data/submission/ instead, and it gives the same numbers
+if not os.path.exists(RAW): RAW = "data/submission/Tweets_submission.csv"
 LABELS = ["Customer Service Issue", "Late Flight", "Can't Tell", "Cancelled Flight", "Lost Luggage", "Bad Flight",
           "Flight Booking Problems", "Flight Attendant Complaints", "longlines", "Damaged Luggage"]
 AIRLINES = ["United", "US Airways", "American", "Southwest", "Delta", "Virgin America"]
